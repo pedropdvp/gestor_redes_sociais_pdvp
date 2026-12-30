@@ -1,0 +1,5 @@
+# Atualização 2 · 29/12/2026
+
+O ficheiro INICIAR.txt passou a conter o arranque reforçado. O pedido curto de implementação anterior continua disponível na biblioteca de prompts. A pasta prompts/auditoria contém as seis instruções independentes de revisão. Os relatórios de auditoria e de implementação têm pastas separadas. A documentação original e os 48 casos de referência mantêm-se. Esta atualização entrega instruções e verificações do pacote, sem resultados de execução do produto.
+
+Para integrar num projeto já em desenvolvimento, copia primeiro prompts/auditoria/ e docs/auditorias/MODELO.md. O HTML Dashboard_Gestor_Redes_Sociais.html, a versão consolidada e os novos ficheiros de consulta são opcionais. Compara e integra seletivamente CLAUDE.md, README.md, docs/PROGRESSO.md e as verificações de pacote. Não substituas relatórios ou instruções entretanto alterados. O manifesto de integridade corresponde apenas à extração inicial deste ZIP. As verificações do pacote completo pressupõem todos os ficheiros desta edição.

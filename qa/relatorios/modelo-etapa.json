@@ -1,0 +1,21 @@
+{
+  "formato": "grs.etapa.v1",
+  "tipo": "I1",
+  "etapa": 1,
+  "agente": "Claude Code",
+  "execucao": "MODELO",
+  "concluidoEm": null,
+  "ciclo": null,
+  "ronda": null,
+  "versao": "",
+  "resultado": "pendente",
+  "testes": {
+    "passaram": 0,
+    "falharam": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "prova": "",
+  "ambito": "",
+  "problemas": []
+}

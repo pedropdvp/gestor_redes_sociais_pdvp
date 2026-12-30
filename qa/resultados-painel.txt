@@ -1,0 +1,24 @@
+Comando executado em Linux · node qa/validar-dashboard.cjs --logica
+Playwright 1.62.1
+
+Running 17 tests using 1 worker
+
+  ✓   1 [logica] › qa/prototipo/logica.spec.cjs:37:1 › 01 · 31 textos completos e 31 pedidos curtos, sem marcar etapas (563ms)
+  ✓   2 [logica] › qa/prototipo/logica.spec.cjs:62:1 › 02 · Aprovação por ordem, dispensas, 100%, recarga e reabertura (494ms)
+  ✓   3 [logica] › qa/prototipo/logica.spec.cjs:76:1 › 03 · Prompts, histórico e importação de supervisões, prompts por critério, importação automática e histórico dos ensaios, prompts geradas, histórico, comparação, problemas e sincronização de Claude Code e Codex, cópias de progresso e reposição (1.8s)
+  ✓   4 [logica] › qa/prototipo/logica.spec.cjs:108:1 › 04 · Alternativa de cópia e seleção manual (7ms)
+  ✓   5 [logica] › qa/prototipo/logica.spec.cjs:121:1 › 05 · Uma revalidação antiga não serve para correções reabertas (8ms)
+  ✓   6 [logica] › qa/prototipo/logica.spec.cjs:125:1 › 06 · Não aceitar revalidação antes das correções ou da dispensa (4ms)
+  ✓   7 [logica] › qa/prototipo/logica.spec.cjs:128:1 › 07 · Falha de gravação sem mensagem de sucesso nas notas (5ms)
+  ✓   8 [logica] › qa/prototipo/logica.spec.cjs:134:1 › 08 · Um segundo separador desatualizado não apaga registos posteriores (10ms)
+  ✓   9 [logica] › qa/prototipo/logica.spec.cjs:138:1 › 09 · Seleção manual bloqueada enquanto a referência estiver por aplicar (6ms)
+  ✓  10 [logica] › qa/prototipo/logica.spec.cjs:142:1 › 10 · Marcação por teclado conserva o foco (11ms)
+  ✓  11 [logica] › qa/prototipo/logica.spec.cjs:145:1 › 11 · Não substituir um registo local ilegível durante o arranque (6ms)
+  ✓  12 [logica] › qa/prototipo/logica.spec.cjs:149:1 › 12 · Guardar a variante curta e a ronda ao voltar ao painel (10ms)
+  ✓  13 [logica] › qa/prototipo/logica.spec.cjs:153:1 › 13 · Evitar sobreposição das notificações aos controlos de cópia e checklist (0ms)
+  ✓  14 [logica] › qa/prototipo/logica.spec.cjs:156:1 › 14 · Reabrir auditoria invalida as conclusões posteriores (11ms)
+  ✓  15 [logica] › qa/prototipo/logica.spec.cjs:161:1 › 15 · Contraste das cores de texto do painel e do cabeçalho (13ms)
+  ✓  16 [logica] › qa/prototipo/logica.spec.cjs:175:1 › 16 · Referências inválidas e troca de ciclo sem reutilizar provas (17ms)
+  ✓  17 [logica] › qa/prototipo/logica.spec.cjs:182:1 › 17 · Importar uma cópia da edição 4 sem a preferência de texto curto (15ms)
+
+  17 passed (4.1s)

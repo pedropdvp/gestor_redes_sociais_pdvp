@@ -1,0 +1,89 @@
+{
+  "formato": "grs.supervisao-12.v1",
+  "incremento": "I1",
+  "execucao": "MODELO",
+  "concluidoEm": null,
+  "resultado": "pendente",
+  "criterios": {
+    "R01": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R02": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R03": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R04": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R05": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R06": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R07": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R08": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R09": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R10": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R11": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R12": {
+      "estado": "pendente",
+      "prova": ""
+    }
+  },
+  "iniciadoEm": null,
+  "origem": null,
+  "validacaoFinal": null,
+  "versao": "",
+  "testes": {
+    "antes": {
+      "passaram": 0,
+      "falharam": 0,
+      "omitidos": 0,
+      "instaveis": 0,
+      "bloqueados": 0
+    },
+    "depois": {
+      "passaram": 0,
+      "falharam": 0,
+      "omitidos": 0,
+      "instaveis": 0,
+      "bloqueados": 0
+    }
+  },
+  "chamadas": {
+    "limiteRondas": 3,
+    "claude": 0,
+    "codex": 0,
+    "simuladas": 0
+  },
+  "rondas": [],
+  "percursoComprovado": false,
+  "aprovacaoPreservada": false,
+  "correcoes": [],
+  "pendencias": [],
+  "provas": []
+}

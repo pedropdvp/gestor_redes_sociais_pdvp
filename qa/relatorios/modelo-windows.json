@@ -1,0 +1,58 @@
+{
+  "formato": "grs.codex.v1",
+  "tipo": "windows",
+  "execucao": "MODELO",
+  "concluidoEm": null,
+  "decisao": "pendente",
+  "itens": {
+    "W01": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "W02": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "W03": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "W04": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "W05": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "W06": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "W07": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "W08": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "W09": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "W10": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "W11": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "W12": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    }
+  }
+}

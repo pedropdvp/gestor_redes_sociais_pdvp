@@ -1,0 +1,134 @@
+{
+  "formato": "grs.codex.v1",
+  "tipo": "auditoria",
+  "execucao": "MODELO",
+  "concluidoEm": null,
+  "decisao": "pendente",
+  "itens": {
+    "A01": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A02": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A03": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A04": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A05": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A06": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A07": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A08": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A09": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A10": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A11": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A12": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A13": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A14": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A15": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A16": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A17": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A18": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A19": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A20": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A21": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A22": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A23": {
+      "estado": "pendente",
+      "prova": "Por verificar.",
+      "valor": null
+    },
+    "A24": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A25": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A26": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A27": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    },
+    "A28": {
+      "estado": "pendente",
+      "prova": "Por verificar."
+    }
+  }
+}

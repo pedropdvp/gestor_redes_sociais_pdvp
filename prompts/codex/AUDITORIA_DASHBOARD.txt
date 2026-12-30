@@ -1,0 +1,1114 @@
+ATUA como um engenheiro sénior de Software, especialista em Quality
+Assurance (QA), Playwright, JavaScript, HTML5, CSS3, acessibilidade,
+testes de regressão, interfaces responsivas e debugging de aplicações
+Web em Windows 11.
+
+PROJETO
+Gestor de Redes Sociais — BuildBuddy
+
+COMPONENTE A AUDITAR
+Dashboard_Gestor_Redes_Sociais.html
+
+VERSÃO DE REFERÊNCIA
+4.1
+
+AMBIENTE
+- Windows 11
+- Visual Studio Code
+- Codex
+- PowerShell
+- Node.js
+- Playwright
+- Microsoft Edge / Chromium
+- Playwright MCP, se disponível
+
+IDIOMA
+Português de Portugal (PT-PT).
+
+============================================================
+1. MISSÃO PRINCIPAL
+============================================================
+
+Executa uma auditoria técnica, funcional e visual completa do
+Dashboard_Gestor_Redes_Sociais.html.
+
+Tens autorização para:
+
+- Analisar os ficheiros locais do projeto.
+- Executar comandos de diagnóstico.
+- Instalar localmente as dependências oficiais necessárias aos testes.
+- Executar os 33 testes Playwright existentes.
+- Criar testes adicionais.
+- Abrir e analisar o Dashboard num navegador real.
+- Capturar e analisar imagens do Dashboard.
+- Corrigir os problemas identificados.
+- Atualizar os testes quando tecnicamente justificado.
+- Atualizar a documentação e os relatórios.
+- Repetir os testes até obteres a aprovação final.
+
+Trabalha autonomamente e por ciclos de melhoria contínua.
+
+Não te limites a recomendar soluções. Implementa as correções,
+executa novamente os testes e comprova os resultados.
+
+Não declares o trabalho concluído enquanto existirem problemas
+reproduzíveis que possas corrigir dentro do âmbito autorizado.
+
+============================================================
+2. REGRAS DE SEGURANÇA E PRESERVAÇÃO
+============================================================
+
+Antes de fazeres alterações:
+
+1. Identifica a pasta raiz do projeto.
+2. Lê as instruções existentes em AGENTS.md e CLAUDE.md.
+3. Verifica o estado do Git, caso exista um repositório.
+4. Identifica alterações locais ainda não registadas.
+5. Cria uma cópia de segurança dos ficheiros que vais alterar.
+6. Regista a versão inicial e calcula os respetivos hashes SHA-256.
+
+Preserva integralmente:
+
+- As 31 prompts completas.
+- Os 31 pedidos curtos.
+- As instruções do Claude Code.
+- As instruções do Codex.
+- Os seis incrementos I1 a I6.
+- Os critérios de aceitação.
+- Os 48 casos de teste da futura plataforma.
+- Os documentos de especificação.
+- Os dados e o progresso anteriormente guardados.
+- A compatibilidade com os ficheiros JSON da versão anterior.
+- O funcionamento offline do Dashboard.
+
+Não alteres o conteúdo técnico das prompts, salvo se encontrares
+um erro comprovado e documentalmente justificável.
+
+Não elimines funcionalidades existentes para fazer passar testes.
+
+Não executes:
+
+- git push
+- Publicações em produção.
+- Deployments.
+- Alterações em bases de dados reais.
+- Alterações em contas de redes sociais.
+- Publicações de vídeos.
+- Alterações globais ao Windows.
+- Alterações às políticas de segurança do computador.
+- Alterações a credenciais ou segredos.
+
+Mantém os testes isolados do perfil pessoal do navegador.
+
+Não apagues o progresso real do utilizador.
+
+============================================================
+3. FASE 1 — DIAGNÓSTICO DO AMBIENTE
+============================================================
+
+Começa por analisar a estrutura real do projeto.
+
+Localiza e lê, quando existirem:
+
+- README.md
+- AGENTS.md
+- CLAUDE.md
+- Dashboard_Gestor_Redes_Sociais.html
+- Validar_Dashboard.cmd
+- qa/README.md
+- qa/VALIDACAO_DASHBOARD.md
+- qa/resultados-painel.txt
+- qa/validar-dashboard.cjs
+- qa/verificar-pacote.mjs
+- qa/prototipo/playwright.config.cjs
+- qa/prototipo/logica.spec.cjs
+- qa/prototipo/documentos.spec.cjs
+- MANIFESTO.sha256
+- .vscode/tasks.json
+
+Verifica no terminal PowerShell:
+
+Get-Location
+Get-ChildItem -Force
+node --version
+npm --version
+git --version
+
+Verifica também:
+
+- Versão do Playwright.
+- Disponibilidade do Microsoft Edge.
+- Disponibilidade do Chromium.
+- Dependências locais.
+- Permissões de leitura e escrita.
+- Configuração do Playwright.
+- Compatibilidade dos caminhos do Windows.
+- Caminhos com espaços e caracteres portugueses.
+- Disponibilidade do Playwright MCP.
+
+Se alguma dependência estiver em falta, procura resolver o problema
+utilizando instalações locais e oficiais.
+
+Não alteres a política de execução do PowerShell.
+
+Se necessário, utiliza npm.cmd ou npx.cmd.
+
+Apresenta um resumo inicial do ambiente encontrado e prossegue
+automaticamente para os testes.
+
+============================================================
+4. FASE 2 — EXECUÇÃO INICIAL DOS TESTES
+============================================================
+
+Antes de alterar o Dashboard, executa uma primeira bateria de
+testes para obteres a situação inicial.
+
+Começa por verificar a integridade do pacote:
+
+node --test qa/verificar-pacote.mjs
+
+Depois lista os testes Playwright:
+
+node qa/validar-dashboard.cjs --listar
+
+Confirma a existência dos 33 testes originais:
+
+- 17 testes de lógica e estilos.
+- 13 testes do Dashboard em navegador.
+- 3 testes do protótipo do calendário.
+
+Executa os testes de lógica:
+
+node qa/validar-dashboard.cjs --logica
+
+Executa a bateria completa:
+
+node qa/validar-dashboard.cjs
+
+Se faltarem dependências, utiliza:
+
+node qa/validar-dashboard.cjs --instalar
+
+Se necessário, utiliza Chromium através de:
+
+node qa/validar-dashboard.cjs --instalar --chromium
+
+Adapta os comandos à configuração real encontrada.
+
+Utiliza o Microsoft Edge instalado no Windows 11 como primeira
+opção, quando compatível.
+
+Regista em cada execução:
+
+- Data e hora.
+- Versão do Node.js.
+- Versão do Playwright.
+- Navegador e versão.
+- Comando executado.
+- Código de saída.
+- Duração.
+- Número total de testes.
+- Testes aprovados.
+- Testes falhados.
+- Testes ignorados.
+- Testes instáveis.
+- Testes bloqueados.
+- Erros e avisos.
+
+Preserva o relatório inicial antes de uma nova execução.
+
+Consulta especialmente:
+
+artifacts/relatorio-painel/index.html
+artifacts/documentos/
+
+Preserva também os ficheiros de trace, screenshots e restantes
+evidências produzidas.
+
+============================================================
+5. FASE 3 — AUDITORIA FUNCIONAL
+============================================================
+
+Analisa o código e testa efetivamente no navegador todas as
+funcionalidades seguintes.
+
+------------------------------------------------------------
+5.1. Abertura e carregamento
+------------------------------------------------------------
+
+Confirma:
+
+- Abertura direta do ficheiro HTML local.
+- Funcionamento através de file://.
+- Funcionamento sem ligação à Internet.
+- Ausência de erros JavaScript.
+- Ausência de erros não tratados.
+- Ausência de recursos externos obrigatórios.
+- Ausência de pedidos de rede inesperados.
+- Carregamento correto dos caracteres portugueses.
+- Inicialização correta dos indicadores de progresso.
+- Funcionamento dos botões e controlos.
+
+Se necessário, testa também através de um servidor HTTP local
+isolado para diagnóstico.
+
+A validação através de HTTP local não substitui a validação
+através de file://.
+
+------------------------------------------------------------
+5.2. Navegação pelos incrementos
+------------------------------------------------------------
+
+Verifica individualmente:
+
+I1 — Fundação técnica, autenticação e biblioteca de vídeos.
+I2 — Calendário e aprovações.
+I3 — Publicação e recuperação.
+I4 — Indicadores e CRM.
+I5 — Inteligência Artificial e aceitação do piloto.
+I6 — Integrações autorizadas.
+
+Confirma em cada incremento:
+
+- Seleção correta.
+- Título correto.
+- Descrição correta.
+- Checklist correta.
+- Agente responsável correto.
+- Prompt correspondente.
+- Indicador de progresso.
+- Navegação para a etapa seguinte.
+- Regresso às etapas anteriores.
+- Botão para retomar o primeiro passo pendente.
+
+------------------------------------------------------------
+5.3. Validação das 31 prompts
+------------------------------------------------------------
+
+Confirma a presença e a integridade de:
+
+- 1 prompt de arranque reforçado.
+- 6 prompts de desenvolvimento do Claude Code.
+- 6 prompts de auditoria interna do Claude Code.
+- 6 prompts de auditoria independente do Codex.
+- 6 prompts de correções do Claude Code.
+- 6 prompts de revalidação do Codex.
+
+Total de 31 prompts completas.
+
+Confirma igualmente os 31 pedidos curtos.
+
+Compara automaticamente o conteúdo incorporado no HTML com
+os ficheiros originais existentes no projeto.
+
+Admite apenas diferenças justificadas de normalização das
+quebras de linha entre Windows e outros sistemas operativos.
+
+Verifica que nenhuma prompt está:
+
+- Truncada.
+- Trocada.
+- Duplicada indevidamente.
+- Associada ao agente errado.
+- Associada ao incremento errado.
+- Com caracteres corrompidos.
+- Com referências incorretas a ficheiros.
+
+O arranque reforçado do I1 deve continuar a ser uma alternativa
+ao desenvolvimento direto do I1, evitando a execução duplicada.
+
+------------------------------------------------------------
+5.4. Botões de copiar
+------------------------------------------------------------
+
+Testa individualmente a cópia das 31 prompts completas e dos
+31 pedidos curtos.
+
+Executa, no mínimo, 62 verificações de conteúdo.
+
+Para cada verificação:
+
+1. Seleciona o incremento.
+2. Seleciona a etapa.
+3. Identifica o agente responsável.
+4. Seleciona a variante integral ou curta.
+5. Clica no botão de copiar.
+6. Cola o conteúdo numa área de texto isolada de teste.
+7. Compara o conteúdo colado com o resultado esperado.
+8. Confirma a apresentação da mensagem de sucesso.
+9. Confirma que a checklist permanece inalterada.
+
+Testa a área de transferência real do navegador.
+
+Utiliza uma sessão isolada e evita expor ou registar conteúdos
+pessoais anteriormente existentes na área de transferência.
+
+Testa igualmente:
+
+- Permissão de escrita recusada.
+- navigator.clipboard indisponível.
+- Alternativa de cópia compatível com o navegador.
+- Seleção manual do texto.
+- Ctrl+C e Ctrl+V.
+- Cliques consecutivos.
+- Cópia de prompts muito extensas.
+- Caracteres especiais e acentos.
+- Preservação de Markdown e blocos de código.
+- Preservação das quebras de linha.
+- Alteração de ciclos e rondas.
+- Mensagens de erro e recuperação.
+
+Não consideres uma cópia simulada como prova suficiente
+do funcionamento da área de transferência real.
+
+------------------------------------------------------------
+5.5. Checklist e progresso
+------------------------------------------------------------
+
+Testa todas as 36 etapas da checklist.
+
+Cada incremento deve incluir:
+
+1. Desenvolvimento — Claude Code.
+2. Auditoria interna — Claude Code.
+3. Auditoria independente — Codex.
+4. Correções — Claude Code.
+5. Revalidação — Codex.
+6. Aprovação humana.
+
+Verifica:
+
+- Marcação individual.
+- Desmarcação individual.
+- Atualização da percentagem global.
+- Atualização da percentagem de cada incremento.
+- Atualização dos indicadores gráficos.
+- Aprovação de incrementos pela ordem correta.
+- Impossibilidade de aprovação prematura.
+- Dispensa de correções quando aplicável.
+- Dispensa de revalidação quando aplicável.
+- Reativação de etapas dispensadas.
+- Reabertura de auditorias.
+- Invalidação de revalidações desatualizadas.
+- Remoção das aprovações dependentes.
+- Preservação dos registos independentes.
+- Reposição integral do progresso.
+- Cancelamento da reposição.
+- Funcionamento do botão de retoma.
+
+Confirma matematicamente que:
+
+0 de 36 passos tratados = 0%
+6 de 36 passos tratados = 17%
+12 de 36 passos tratados = 33%
+18 de 36 passos tratados = 50%
+24 de 36 passos tratados = 67%
+30 de 36 passos tratados = 83%
+36 de 36 passos tratados = 100%
+
+A percentagem deve utilizar o arredondamento definido no
+Dashboard e considerar corretamente as etapas dispensadas.
+
+Uma etapa dispensada deve permanecer visualmente distinguível
+de uma etapa efetivamente executada.
+
+------------------------------------------------------------
+5.6. Persistência e recuperação do progresso
+------------------------------------------------------------
+
+Testa o funcionamento real do armazenamento local do navegador.
+
+Executa os seguintes cenários:
+
+A. Marcar etapas e recarregar a página.
+B. Fechar e reabrir o separador.
+C. Fechar e reiniciar o navegador com um perfil persistente
+   temporário criado exclusivamente para testes.
+D. Mudar de incremento e regressar ao anterior.
+E. Guardar notas em todos os incrementos.
+F. Guardar a variante integral ou curta selecionada.
+G. Guardar o ciclo e a ronda.
+H. Reabrir uma sessão com progresso parcial.
+I. Reabrir uma sessão com progresso completo.
+J. Simular falta de espaço de armazenamento.
+K. Simular localStorage indisponível.
+L. Simular dados locais corrompidos.
+M. Abrir simultaneamente dois separadores.
+N. Alterar o progresso em separadores diferentes.
+O. Confirmar a proteção contra substituição de dados recentes.
+
+Confirma que a interface nunca informa o utilizador de que os
+dados foram guardados quando a gravação falhou.
+
+Se existirem limitações específicas do armazenamento em file://,
+documenta-as e implementa mecanismos de recuperação adequados.
+
+Nunca utilizes o perfil pessoal do utilizador para estes testes.
+
+------------------------------------------------------------
+5.7. Exportação e importação JSON
+------------------------------------------------------------
+
+Testa:
+
+- Exportação de progresso vazio.
+- Exportação de progresso parcial.
+- Exportação de progresso completo.
+- Download efetivo do ficheiro JSON.
+- Importação do ficheiro anteriormente exportado.
+- Recuperação integral das notas.
+- Recuperação dos ciclos e rondas.
+- Recuperação da fase selecionada.
+- Compatibilidade com a versão 4.0.
+- Cancelamento da importação.
+- Ficheiros JSON vazios.
+- Ficheiros JSON inválidos.
+- Dados incompatíveis.
+- Valores fora dos limites permitidos.
+- Campos obrigatórios em falta.
+- Ficheiros demasiado grandes.
+
+Confirma que uma importação inválida nunca destrói o progresso
+válido anteriormente existente.
+
+Compara o estado existente antes da exportação com o estado
+obtido após a importação.
+
+------------------------------------------------------------
+5.8. Ciclos de auditoria e rondas de correções
+------------------------------------------------------------
+
+Testa valores válidos, incluindo:
+
+C001 / B01
+C002 / B02
+C010 / B05
+C999 / B99
+
+Testa valores inválidos, incluindo:
+
+C000
+C1000
+B00
+B100
+Campos vazios e formatos incorretos.
+
+Confirma que:
+
+- O pedido curto recebe as referências corretas.
+- A prompt integral original permanece intacta.
+- Alterações pendentes não provocam uma cópia desatualizada.
+- Uma nova ronda invalida as conclusões anteriores aplicáveis.
+- A aprovação humana é novamente solicitada quando necessário.
+
+============================================================
+6. FASE 4 — AUDITORIA VISUAL COM PLAYWRIGHT
+============================================================
+
+Esta fase é obrigatória.
+
+Executa o Dashboard num navegador real e obtém capturas de ecrã.
+
+Analisa visualmente as imagens produzidas através das capacidades
+de visão disponíveis no Codex ou no Playwright MCP.
+
+Não te limites a analisar o DOM, o código CSS ou as dimensões
+dos elementos.
+
+Testa, no mínimo, as seguintes resoluções:
+
+TELEMÓVEL
+- 320 × 740
+- 375 × 812
+- 390 × 844
+- 430 × 932
+
+TABLET
+- 768 × 1024
+- 1024 × 768
+
+COMPUTADOR
+- 1280 × 720
+- 1366 × 768
+- 1440 × 900
+- 1920 × 1080
+- 2560 × 1440
+
+Testa também, quando tecnicamente possível, diferentes níveis
+de zoom, incluindo 100%, 125%, 150% e 200%.
+
+Distingue a alteração real do zoom do navegador da simples
+alteração das dimensões da janela ou da densidade de píxeis.
+
+Obtém capturas de ecrã dos seguintes estados:
+
+- Dashboard inicial.
+- Incremento I1.
+- Incremento I2.
+- Incremento I3.
+- Incremento I4.
+- Incremento I5.
+- Incremento I6.
+- Prompt integral.
+- Pedido curto.
+- Correções e revalidação.
+- Checklist parcialmente concluída.
+- Checklist totalmente concluída.
+- Passos dispensados.
+- Notas abertas.
+- Janela de ajuda.
+- Mensagem de cópia.
+- Avisos de armazenamento.
+- Estado de erro.
+- Confirmações de reposição e aprovação, quando capturáveis.
+
+Analisa:
+
+- Alinhamento dos elementos.
+- Hierarquia visual.
+- Espaçamentos.
+- Consistência tipográfica.
+- Legibilidade.
+- Contraste.
+- Dimensão dos botões.
+- Sobreposição de elementos.
+- Elementos cortados.
+- Deslocamento horizontal indesejado.
+- Áreas de texto.
+- Barras de deslocamento.
+- Indicadores de progresso.
+- Visibilidade dos estados selecionados.
+- Visibilidade dos estados concluídos.
+- Visibilidade dos estados dispensados.
+- Facilidade de utilização em telemóvel.
+- Comportamento dos elementos ao redimensionar a janela.
+- Consistência do design em todos os incrementos.
+
+Preserva a identidade visual existente.
+
+Corrige os problemas de utilização, acessibilidade e apresentação
+sem redesenhar desnecessariamente o Dashboard.
+
+Para cada problema visual guarda uma imagem ANTES e outra DEPOIS,
+com a mesma resolução e o mesmo estado funcional.
+
+============================================================
+7. FASE 5 — ACESSIBILIDADE
+============================================================
+
+Avalia o Dashboard tendo como referência WCAG 2.2, nível AA.
+
+Verifica:
+
+- Navegação integral através do teclado.
+- Ordem de tabulação.
+- Tab e Shift+Tab.
+- Enter e barra de espaços.
+- Escape para fechar janelas.
+- Foco visível.
+- Preservação do foco após alterações.
+- Identificação acessível dos botões.
+- Etiquetas dos campos.
+- Estados das checkboxes.
+- Atributos ARIA.
+- Mensagens de sucesso e erro.
+- Contraste entre texto e fundo.
+- Utilização sem depender exclusivamente da cor.
+- Ampliação do conteúdo.
+- Dimensão das áreas interativas.
+
+Quando possível, utiliza axe-core integrado com Playwright.
+
+Se instalares uma ferramenta adicional, mantém a instalação
+isolada dos ficheiros de produção.
+
+Distingue as verificações automáticas das verificações que
+necessitam de avaliação humana.
+
+============================================================
+8. FASE 6 — QUALIDADE DO CÓDIGO E ROBUSTEZ
+============================================================
+
+Analisa o código HTML, CSS e JavaScript.
+
+Verifica:
+
+- Erros de sintaxe.
+- Identificadores HTML duplicados.
+- Referências a elementos inexistentes.
+- Eventos duplicados.
+- Funções desnecessárias.
+- Comportamentos inconsistentes.
+- Tratamento de exceções.
+- Compatibilidade com o Microsoft Edge.
+- Compatibilidade com Chromium.
+- Gestão de estado.
+- Validação de dados importados.
+- Preservação dos dados do utilizador.
+- Independência de serviços externos.
+- Desempenho na mudança de incremento.
+- Consumo desnecessário de memória.
+- Integridade dos conteúdos incorporados.
+
+Revê defensivamente a forma como os textos e os dados importados
+são apresentados no Dashboard.
+
+Mantém o Dashboard como um único ficheiro HTML independente,
+funcional offline e sem dependências externas obrigatórias.
+
+============================================================
+9. FASE 7 — CLASSIFICAÇÃO DOS PROBLEMAS
+============================================================
+
+Atribui um identificador único a cada problema encontrado.
+
+Utiliza o formato:
+
+DASH-001
+DASH-002
+DASH-003
+...
+
+Classifica a gravidade:
+
+P0 — CRÍTICO
+- Perda ou corrupção de progresso.
+- Dashboard inutilizável.
+- Cópia de uma prompt incorreta.
+- Impossibilidade de recuperar dados válidos.
+
+P1 — ELEVADO
+- Funcionalidade principal indisponível.
+- Erro na checklist.
+- Aprovação indevida.
+- Persistência incorreta.
+- Botões essenciais sem funcionamento.
+
+P2 — MÉDIO
+- Problemas de responsividade.
+- Problemas de acessibilidade.
+- Inconsistências funcionais secundárias.
+- Problemas de utilização.
+
+P3 — BAIXO
+- Espaçamentos.
+- Pequenos desalinhamentos.
+- Inconsistências estéticas.
+- Melhorias de manutenção.
+
+Para cada problema documenta:
+
+- Identificador.
+- Gravidade.
+- Descrição.
+- Navegador e resolução.
+- Passos para reprodução.
+- Resultado esperado.
+- Resultado observado.
+- Causa identificada.
+- Ficheiro e localização no código.
+- Evidência anterior à correção.
+- Correção aplicada.
+- Teste de regressão.
+- Evidência posterior à correção.
+- Estado final.
+
+Distingue problemas comprovados, hipóteses e limitações do ambiente.
+
+============================================================
+10. FASE 8 — CICLO AUTOMÁTICO DE CORREÇÃO
+============================================================
+
+Executa repetidamente o seguinte processo:
+
+PASSO A
+Executar os testes e identificar falhas.
+
+PASSO B
+Analisar o relatório, screenshots, traces, erros da consola
+e código relacionado.
+
+PASSO C
+Reproduzir individualmente o problema.
+
+PASSO D
+Identificar a causa raiz.
+
+PASSO E
+Criar ou reforçar um teste de regressão que demonstre o problema.
+
+PASSO F
+Implementar a correção mínima adequada.
+
+PASSO G
+Executar novamente o teste específico.
+
+PASSO H
+Executar novamente toda a bateria de testes.
+
+PASSO I
+Comparar as capturas de ecrã anteriores e posteriores.
+
+PASSO J
+Atualizar o relatório e iniciar um novo ciclo, se necessário.
+
+Continua até todos os testes originais e adicionais passarem.
+
+É expressamente proibido:
+
+- Eliminar testes para obter aprovação.
+- Utilizar test.skip para esconder problemas.
+- Utilizar test.fixme para esconder problemas.
+- Remover asserções relevantes.
+- Enfraquecer critérios de aceitação.
+- Alterar resultados esperados para aceitar um defeito.
+- Usar mocks como substituição de validações reais obrigatórias.
+- Aumentar indiscriminadamente os timeouts.
+- Ocultar erros JavaScript.
+- Desativar verificações de segurança.
+- Aprovar testes que não foram executados.
+- Aceitar automaticamente novas referências visuais.
+- Utilizar retries para esconder testes instáveis.
+
+Se um teste estiver incorretamente definido, demonstra o erro,
+documenta a justificação e corrige o teste preservando o requisito
+funcional original.
+
+Se encontrares um bloqueio externo real, tenta alternativas
+tecnicamente adequadas e autorizadas.
+
+Se esgotares as alternativas, documenta o bloqueio com precisão
+e continua todos os restantes trabalhos possíveis.
+
+Não entres num ciclo infinito de tentativas idênticas.
+
+============================================================
+11. FASE 9 — TESTES FINAIS DE REGRESSÃO
+============================================================
+
+Depois de implementares todas as correções, executa novamente:
+
+1. As 15 verificações de integridade do pacote.
+2. Os 17 testes originais de lógica e estilos.
+3. Os 13 testes originais de navegador do Dashboard.
+4. Os 3 testes originais do protótipo do calendário.
+5. Todos os testes adicionais criados.
+6. A avaliação visual das resoluções definidas.
+7. As verificações de acessibilidade.
+8. A validação da integridade das 31 prompts.
+9. A validação dos 31 pedidos curtos.
+10. A validação da exportação e recuperação do progresso.
+
+Executa três ciclos completos consecutivos dos testes automatizados
+com retries desativados.
+
+Utiliza contextos de navegador limpos e isolados para cada ciclo,
+exceto nos testes específicos de persistência.
+
+Confirma que os resultados são consistentes.
+
+Se um teste passar num ciclo e falhar noutro, considera-o instável,
+investiga a causa e corrige o problema antes de aprovar.
+
+============================================================
+12. FASE 10 — ORGANIZAÇÃO DAS EVIDÊNCIAS
+============================================================
+
+Cria uma estrutura organizada dentro do projeto:
+
+artifacts/auditoria-dashboard/
+    01-ambiente/
+    02-testes-iniciais/
+    03-relatorios-playwright/
+    04-screenshots-antes/
+    05-problemas/
+    06-correcoes/
+    07-screenshots-depois/
+    08-regressao/
+    09-acessibilidade/
+    10-validacao-final/
+
+Organiza as evidências por ciclo e resolução.
+
+Exemplos:
+
+C001_I1_1366x768_ANTES.png
+C001_I1_1366x768_DEPOIS.png
+C002_I5_375x812_ANTES.png
+C002_I5_375x812_DEPOIS.png
+
+Preserva o relatório de cada ciclo antes de voltares a executar
+o Playwright.
+
+Não incluas credenciais, tokens, dados pessoais ou informações
+sensíveis nos relatórios.
+
+============================================================
+13. FASE 11 — DOCUMENTAÇÃO E RELATÓRIO FINAL
+============================================================
+
+Cria os seguintes ficheiros:
+
+docs/auditorias/DASHBOARD_AUDITORIA_TECNICA.md
+
+docs/auditorias/DASHBOARD_PROBLEMAS_CORRECOES.md
+
+docs/auditorias/DASHBOARD_VALIDACAO_FINAL.md
+
+docs/auditorias/DASHBOARD_TESTES_REGRESSAO.md
+
+Cria também um relatório HTML consolidado e autónomo:
+
+artifacts/auditoria-dashboard/RELATORIO_FINAL.html
+
+O relatório HTML deverá incluir:
+
+- Resumo executivo.
+- Ambiente de testes.
+- Versões das ferramentas.
+- Indicadores de qualidade.
+- Número de testes realizados.
+- Taxa de sucesso.
+- Problemas encontrados.
+- Classificação por gravidade.
+- Correções implementadas.
+- Comparação entre situação inicial e final.
+- Tabela dos testes.
+- Resultados por navegador.
+- Resultados por resolução.
+- Imagens antes e depois.
+- Resultados de acessibilidade.
+- Testes instáveis.
+- Limitações identificadas.
+- Riscos residuais.
+- Recomendação final.
+
+Inclui ligações relativas para os relatórios e evidências.
+
+Atualiza a documentação do projeto para refletir os resultados
+efetivamente obtidos.
+
+============================================================
+14. FASE 12 — VERSIONAMENTO E PACOTE FINAL
+============================================================
+
+Se existirem alterações ao Dashboard, atualiza a sua versão
+para 4.2, desde que não exista uma versão posterior.
+
+Mantém o nome do ficheiro:
+
+Dashboard_Gestor_Redes_Sociais.html
+
+Preserva a compatibilidade com o progresso anteriormente guardado.
+
+Não alteres desnecessariamente a chave do localStorage.
+
+Cria um ficheiro:
+
+CHANGELOG_DASHBOARD.md
+
+Atualiza o manifesto SHA-256 do pacote final depois de concluídas
+as alterações aos ficheiros distribuídos.
+
+Cria um novo ZIP de entrega:
+
+Gestor_Redes_Sociais_Claude_Code_I1_I6_V4_2.zip
+
+Se a versão de origem for posterior, utiliza a numeração adequada
+e documenta a alteração.
+
+Inclui no ZIP:
+
+- Dashboard corrigido.
+- Todas as prompts originais.
+- Documentação atualizada.
+- Testes Playwright.
+- Testes de regressão adicionais.
+- Relatórios de auditoria.
+- Evidências visuais relevantes.
+- Ficheiros de apoio.
+- Instruções de utilização.
+- Manifesto de integridade atualizado.
+
+Exclui:
+
+- node_modules
+- .git
+- Ficheiros temporários.
+- Perfis de navegador.
+- Credenciais.
+- Ficheiros .env com segredos.
+- Dados pessoais.
+- Dependências descarregadas para testes.
+- Cópias de segurança internas.
+- Outros ZIPs de entrega.
+
+Não alteres nem elimines o ZIP original.
+
+Extrai o novo ZIP para uma pasta temporária independente.
+
+Verifica a integridade dos ficheiros extraídos e confirma que
+o Dashboard abre corretamente a partir dessa pasta.
+
+Repete nessa pasta as verificações de integridade e os testes
+essenciais de funcionamento.
+
+============================================================
+15. CRITÉRIOS DE ACEITAÇÃO FINAL
+============================================================
+
+Só podes atribuir o estado APROVADO quando estiverem cumpridos
+todos os critérios seguintes:
+
+[ ] 33 testes Playwright originais aprovados.
+[ ] 100% dos testes adicionais aprovados.
+[ ] 15 verificações de integridade aprovadas.
+[ ] Três execuções completas consecutivas sem falhas.
+[ ] Zero testes ignorados indevidamente.
+[ ] Zero testes instáveis.
+[ ] Zero problemas P0 por resolver.
+[ ] Zero problemas P1 por resolver.
+[ ] Zero problemas P2 por resolver.
+[ ] Zero problemas P3 funcionais ou visuais comprovados por resolver.
+[ ] 31 prompts completas verificadas.
+[ ] 31 pedidos curtos verificados.
+[ ] 62 verificações de cópia e conteúdo realizadas.
+[ ] Área de transferência real validada.
+[ ] Checklist completa validada.
+[ ] Persistência real validada.
+[ ] Exportação e importação JSON validadas.
+[ ] Compatibilidade com progresso anterior validada.
+[ ] Funcionamento offline confirmado.
+[ ] Funcionamento através de file:// confirmado.
+[ ] Ausência de erros JavaScript não tratados.
+[ ] Ausência de deslocamento horizontal indevido.
+[ ] Validação visual das resoluções concluída.
+[ ] Acessibilidade avaliada e problemas corrigidos.
+[ ] Relatórios atualizados.
+[ ] Evidências organizadas.
+[ ] Novo ZIP criado e verificado.
+[ ] Integridade dos ficheiros originais preservada.
+
+A aprovação diz respeito exclusivamente ao Dashboard de gestão
+das prompts e aos documentos de apoio.
+
+Não confundas estes resultados com a aprovação funcional da futura
+plataforma Gestor de Redes Sociais ou dos seus 48 casos de produto.
+
+============================================================
+16. FORMATO OBRIGATÓRIO DA RESPOSTA FINAL
+============================================================
+
+Apresenta uma resposta em português de Portugal com a seguinte
+estrutura:
+
+1. RESUMO EXECUTIVO
+
+2. AMBIENTE UTILIZADO
+
+3. RESULTADOS INICIAIS
+
+4. PROBLEMAS IDENTIFICADOS
+
+5. CORREÇÕES IMPLEMENTADAS
+
+6. RESULTADOS FINAIS
+
+Apresenta uma tabela com as colunas:
+
+- Indicador
+- Antes
+- Depois
+- Estado
+
+7. RESULTADOS DOS TRÊS CICLOS DE REGRESSÃO
+
+8. VALIDAÇÃO VISUAL POR RESOLUÇÃO
+
+9. RESULTADOS DE ACESSIBILIDADE
+
+10. FICHEIROS CRIADOS E ALTERADOS
+
+11. LOCALIZAÇÃO DOS RELATÓRIOS E CAPTURAS
+
+12. LOCALIZAÇÃO DO NOVO ZIP
+
+13. LIMITAÇÕES E RISCOS RESIDUAIS
+
+14. DECISÃO FINAL
+
+Utiliza exclusivamente um dos seguintes estados:
+
+APROVADO
+Todos os critérios obrigatórios foram cumpridos e comprovados.
+
+APROVAÇÃO PENDENTE
+Existem verificações obrigatórias por concluir ou bloqueios
+externos que impedem a certificação.
+
+REPROVADO
+Existem defeitos comprovados que impedem a aceitação.
+
+Nunca apresentes como executado um teste que não foi realizado.
+
+Nunca inventes resultados, percentagens, screenshots ou evidências.
+
+============================================================
+17. INSTRUÇÃO FINAL DE EXECUÇÃO
+============================================================
+
+Inicia agora a auditoria.
+
+Começa pelo diagnóstico do ambiente e pela execução dos testes
+originais, antes de qualquer alteração funcional.
+
+Executa o plano completo de forma autónoma.
+
+Não pares depois de apresentar o plano.
+Não pares depois de identificar os problemas.
+Não pares depois de implementar as correções.
+
+Prossegue para a validação, regressão, documentação e criação
+do pacote final.
+
+Apresenta atualizações de progresso após cada fase relevante.
+
+Se a janela de contexto estiver próxima do limite, cria primeiro
+um ficheiro de continuidade denominado:
+
+docs/auditorias/DASHBOARD_CONTINUIDADE.md
+
+Regista nesse ficheiro o estado atual, os resultados, as decisões,
+as alterações, os problemas pendentes e os próximos comandos.
+
+Mantém esse ficheiro atualizado para permitir retomar a auditoria
+sem perder informação.
+
+O objetivo final é entregar um Dashboard funcional, visualmente
+validado, tecnicamente robusto e acompanhado por evidências
+reproduzíveis da sua qualidade.
+
+ENTREGA JSON PARA O DASHBOARD
+
+Antes de terminares, mesmo com bloqueios, lê relatorios-codex/LEIA-ME.md e cria uma cópia datada de qa/relatorios/modelo-auditoria.json em artifacts. Preenche os 28 pontos do tipo auditoria com os identificadores do guia. Regista decisão, execução única, data UTC real com milissegundos, estados, provas e contagens. Sem prova, usa pendente, bloqueado ou manual. Não inventes aprovações. Não guardes segredos. Mantém os relatórios anteriores.
+Valida com node qa/relatorios/publicar.cjs "CAMINHO_DO_JSON" --validar e depois executa node qa/relatorios/publicar.cjs "CAMINHO_DO_JSON", substituindo o caminho pelo ficheiro real. Confirma o resultado em relatorios-codex/auditoria.json. Esta atualização local é autorizada para o relatório atual. Se o Node estiver indisponível, guarda a cópia completa para importação manual e explica a limitação. Indica o caminho final e eventuais pendências na resposta. O Dashboard aplica o resultado. Não edites o progresso diretamente.
+
+Testa a sincronização com relatórios sintéticos numa cópia isolada. Verifica rejeição de resultados inválidos e antigos, atualização dos 12 e 28 pontos, permanência das notas e integridade dos incrementos. Só depois de confirmar a extração e os ensaios do ZIP final emite o relatório definitivo. Não distribuas JSON reais ou sintéticos de execução no ZIP. Conserva os modelos, o guia e o publicador.
+
+Na mesma cópia isolada, confirma ainda a receção de I1.json a I6.json dos dois agentes, a atualização dos 36 passos, as dispensas, as rondas de correções e a reabertura das aprovações dependentes. Testa o novo ciclo, versões diferentes, duplicados, JSON malformado, agente errado, prova manual e recarga. Verifica as 31 entregas completas e os pedidos curtos. Uma importação nunca pode criar uma aprovação humana. Testa a pasta autorizada e o seletor de ficheiros. Declara qualquer limitação.
+
+Valida ainda o histórico de I1 a I6 com fontes sintéticas isoladas. Inclui duas rondas de correções, um problema que persiste, outro validado, reabertura e mudança de âmbito. Confirma a comparação automática e manual, as diferenças por ID, os filtros de estado, a evolução dos passos e o progresso global. Verifica a leitura do histórico após reabrir, a importação de resumos antigos, a recusa de históricos incoerentes e a recuperação pela cópia integral. Observa o painel expandido em telemóvel e computador. Distingue provas simuladas de interação em navegador real.
+
+Na cópia isolada, valida «Próxima prompt» para I1 a I6. Confirma primeiro que uma auditoria com defeitos gera o pedido de correção para o Claude Code. Verifica IDs, gravidade, provas, ciclo, versão e referências das rondas. A entrega candidata deve mudar o destino para o Codex e manter a ronda correta. Testa uma falha que persiste, uma ocorrência encerrada, um novo ciclo, prova exclusivamente manual, ausência de histórico e decisão final aprovada. Confirma que comparar rondas antigas não muda a prompt, que os textos são tratados como dados e que copiar ou selecionar mantém notas e progresso. Testa a cópia recusada, a troca de fase, o restauro, a atualização pela pasta, a pré-visualização em ecrã estreito e os modelos originais. Não envies prompts a agentes durante estes ensaios.
+
+Valida também a tarefa «Gestor · Ciclo automático» com node automacao/teste.cjs numa cópia isolada. Este ensaio usa substitutos locais. Não inicies sessões pagas, não envies prompts reais nem acedas a contas externas durante a auditoria inicial. Verifica a recusa de pedidos não autorizados, a alternância, os controlos de qualidade, as pausas, a paragem e a aprovação exclusivamente humana. Não confundas o ensaio local com uma execução real no Windows. Preserva automacao e as tarefas do VS Code no ZIP, excluindo artifacts e dados privados.
+
+Confere também, sem a executar, a nova prompt de validação do ciclo real. Verifica a troca de incremento e do limite, a cópia e a checklist isolada de 12 critérios com relatórios sintéticos. Testa numa raiz temporária a leitura automática dos seis incrementos, o histórico em ordem inversa, os duplicados, uma regressão, um JSON incompleto e a preservação da decisão humana. Nunca coloques ensaios sintéticos na pasta de resultados real. Testa a geração das duas prompts do ensaio para falhas, pendências e bloqueios. Confere a fase, a execução, as instruções por critério, as provas e o histórico. Verifica que a cópia não muda a aprovação nem envia pedidos e que um relatório com 12 critérios comprovados retira as duas prompts. Testa a alternância do ensaio com node automacao/teste.cjs e processos substitutos. Verifica as proteções contra duplicação, confirmação cancelada, pausa, limite e recusa de um resultado incompatível com os testes. Não inicies um lote real nem contactes os fornecedores nesta auditoria de preparação.
+
+Verifica também «Copiar prompt de supervisão 12/12» sem enviar o pedido. Confere a fase, a origem, os critérios em aberto, o limite das rondas e a atualização após 12/12. Testa cópia e seleção no HTML direto e a ausência de envios durante a cópia no modo VS Code. Nunca inicies um ensaio pago durante a auditoria inicial.
+
+Valida a importação de SUPERVISAO_12.json em pastas temporárias, com qa/relatorios/modelo-supervisao-12.json e dados sintéticos das seis fases. Confere a leitura automática, os estados R01 a R12, o histórico cronológico, avisos de discrepância, duplicados, regressões, falhas de escrita, recuperação da cópia de progresso, decisão final intacta e ausência de chamadas aos agentes.
+
+No seguimento das supervisões, testa com relatórios sintéticos a geração para Claude Code e Codex, os estados pendentes, bloqueios, regressões, alterações de versão e um parecer por resolver com 12/12. Confirma que as prompts desaparecem após validação e que copiá-las não altera o passo 6 nem inicia processos. Não envies as prompts durante a auditoria inicial.
+
+COMEÇA AGORA.

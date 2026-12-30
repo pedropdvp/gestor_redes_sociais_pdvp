@@ -1,0 +1,5 @@
+ordem,video_id,versao,conta,data_local,hora,objetivo
+1,bb01,v1,instagram_bb,2027-01-04,18:30,interação
+1,bb01,v1,facebook_bb,2027-01-04,18:30,interação
+2,bb02,v1,tiktok_bb,2027-02-31,19:00,pedidos
+3,bb99,v1,linkedin_bb,2027-01-08,09:00,pedidos

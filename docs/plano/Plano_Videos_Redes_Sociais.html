@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão de vídeos para redes sociais · Plano de desenvolvimento</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#112942;--teal:#006b62;--muted:#465e72;--line:#d8e2e5;--mint:#e4f6f1;--nav:#102943;--amber:#ffca76}
+body{margin:0;color:var(--ink);background:#edf2f4;font:16px/1.53 Inter,system-ui,Arial,sans-serif}
+nav{position:sticky;z-index:5;top:0;background:var(--nav);display:flex;gap:14px;padding:12px max(16px,calc((100vw - 1060px)/2));align-items:center;color:white}
+nav select{min-width:0;max-width:380px;flex:1;background:#213e57;border:1px solid #58758a;color:white}
+nav strong{margin-right:auto}nav button{background:var(--amber);color:var(--ink)}
+section{background:white;max-width:1060px;margin:26px auto;padding:clamp(22px,5vw,62px);border-radius:16px;scroll-margin-top:86px}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header,footer,.eyebrow{font-weight:bold;font-size:.76em;text-transform:uppercase;letter-spacing:1.55px;color:var(--teal)}
+header{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:26px}
+header span:first-child:before{content:'▶';margin-right:9px}
+footer{letter-spacing:.7px;font-size:.7em;color:var(--muted);padding-top:14px;margin-top:30px;border-top:1px solid var(--line)}
+h1,h2,h3,h4,p{margin:0}h1,h2{font-size:clamp(29px,4vw,47px);line-height:1.09;letter-spacing:-.043em;text-wrap:balance}
+h1{font-size:clamp(35px,5vw,60px)}h3{font-size:1.28em;letter-spacing:-.03em;line-height:1.22;margin:1.45em 0 .58em}
+h4{line-height:1.3;margin-bottom:.38em;font-size:1.05em}
+p{color:var(--muted)}p+p{margin-top:.7em}b,strong{color:var(--ink)}nav strong{color:white}
+.lead{font-size:1.12em;margin:1em 0 1.4em;max-width:82ch}
+.grid,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:1em}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card,.note,.dark{padding:1.15em;border-radius:12px;break-inside:avoid}
+.card{border:1px solid var(--line);background:#f8fafb}.note{background:var(--mint);margin-top:1.2em}.note p,.note{color:#154c48}
+.dark{background:var(--nav);color:white;margin-top:1.1em;padding:1.5em}.dark p{color:#e0eaf0}.dark b,.dark .eyebrow{color:var(--amber)}.dark h4{margin-top:.5em}
+.hero{margin:0;padding:2.2em}.hero h1{margin:.34em 0;color:white}.hero p{font-size:1.09em;max-width:68ch}.num{font-size:.87em;display:block;margin-bottom:.5em;font-weight:700;color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:.94em;margin:1em 0;line-height:1.43}
+td,th{text-align:left;vertical-align:top;padding:.79em .72em;border-bottom:1px solid var(--line)}
+td:first-child{font-weight:700;width:22%}th{background:var(--nav);color:white;font-size:.91em}th:first-child{border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
+tr:nth-child(even) td{background:#f5f8fa}
+a{color:var(--teal);font-weight:bold;text-underline-offset:3px}a:hover{color:#99491d}small,.small{font-size:.87em;color:var(--muted)}
+ul,ol{padding-left:1.25em;margin:0}li{margin-bottom:.55em}li::marker{font-weight:700;color:var(--teal)}
+button,select,input{font:inherit;border:1px solid #aebfc8;border-radius:8px;background:white;color:var(--ink);padding:.54em;min-height:42px}
+button{cursor:pointer;font-weight:700;background:var(--teal);color:white;border-color:transparent;padding:.54em .9em}
+button:hover{filter:brightness(.92)}button:disabled{opacity:.36;cursor:default}
+button.plain{background:white;color:var(--teal);border-color:#b8d2cf}
+:focus-visible{outline:3px solid #f79b39;outline-offset:2px}
+label{font-weight:bold;display:block;font-size:.91em}
+input[type=checkbox]{width:19px;height:19px;min-height:0;flex-shrink:0;accent-color:var(--teal);margin:0}
+.pick{display:flex;align-items:center;gap:9px;flex:1}
+#clips .row{padding:.32em 0;border-bottom:1px solid var(--line);gap:6px}
+#clips button{padding:0;width:38px;min-height:36px;font-size:1.05em}
+#nets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.8em 0 1em}
+#nets label{padding:.68em .45em;background:white;border-radius:7px;border:1px solid var(--line)}
+#nets label:has(:checked){background:var(--mint);border-color:#8cc9bd}
+.fields{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}.fields input,.fields select{width:100%;min-width:0;display:block;margin-top:5px}
+.fields label{min-width:0}
+#demo h4{margin-bottom:.85em}#demo{font-size:.95em}#demo button{font-size:.94em}
+#agenda{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.event{padding:.9em;background:#eff5f8;border-radius:9px;border-left:4px solid #008276;font-size:.92em;overflow-wrap:anywhere}
+.event b{display:block;margin:.23em 0}.event small{display:block}.event button{display:block;padding:.3em .6em;margin-top:.7em;min-height:34px}
+#status{font-size:.9em;margin:.65em 0;font-weight:bold;color:var(--teal)}
+#status.err{color:#9e3b18}
+.bar{margin:.7em 0;display:grid;grid-template-columns:1fr 1.55fr 3em;gap:.45em;align-items:center;font-size:.92em}
+.bar i{display:block;height:13px;border-radius:3px;background:var(--teal)}.bar i.light{background:#8199ac}
+code{word-break:break-word;overflow-wrap:anywhere;font-size:.94em;color:#075b54}
+.print{display:none}
+@media screen and (max-width:780px){
+nav strong{display:none}nav select{max-width:none}nav{gap:7px;padding:9px;font-size:14px}
+section{margin:12px 0;border-radius:0;padding:22px 17px}
+.grid,.three,#agenda{grid-template-columns:1fr}.hero{padding:1.35em}
+header,footer{font-size:.66em;letter-spacing:1px}
+table,tbody,tr,td{display:block}thead{display:none}tr{margin-bottom:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+td:first-child{width:100%;background:#e8f2f4!important}td{border:0;padding:.58em .85em}td+td:before{display:block;content:attr(data-col);font-weight:bold;color:var(--teal);font-size:.82em}
+.row{flex-wrap:wrap}#clips .row{flex-wrap:nowrap}.fields{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.fields label:last-child{grid-column:span 2}
+}
+@media screen and (max-width:380px){.fields{display:block}.fields label{margin-bottom:9px}#nets{grid-template-columns:1fr}}
+@page{size:A4;margin:0}
+@media print{
+body{background:white;font:10.1pt/1.41 Inter,Arial,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+nav,.screen,#agenda button{display:none!important}.print{display:block}
+section{margin:0;padding:14mm 15mm 17mm;width:210mm;height:296.8mm;position:relative;break-after:page;border-radius:0}
+section:last-of-type{break-after:auto}footer{position:absolute;bottom:10mm;left:15mm;right:15mm;margin:0;padding-top:8px}
+header{margin-bottom:20px;padding-bottom:10px}h1{font-size:32pt}h2{font-size:24pt}h3{margin-top:1.24em}
+.hero{padding:1.8em}.grid,.three{gap:12px}.lead{margin:.8em 0 1em}
+.card,.note{padding:1em}td,th{padding:.71em .65em}a{color:var(--teal)}
+}
+</style></head>
+<body>
+<nav><strong>▶ &nbsp; Plano de produto</strong><select id="jump" aria-label="Ir para um capítulo"></select><button onclick="window.print()">Imprimir plano</button></nav>
+<section data-title="Visão geral">
+<div class="dark hero"><div class="eyebrow">Plano de desenvolvimento &nbsp; / &nbsp; Versão 1.0</div>
+<h1>Gestão de vídeos para redes sociais</h1>
+<p>Uma aplicação responsiva para preparar uma sequência de vídeos, escolher as redes e descobrir que conteúdos geram pedidos de orçamento.</p></div>
+<h3>O que deve resolver</h3>
+<p>Ao abrir a aplicação, o gestor deve perceber o que vai sair hoje, o que precisa de aprovação e qual o vídeo que merece uma nova versão. No piloto, a BuildBuddy serve de exemplo. A estrutura permite acrescentar outras marcas com contas e resultados separados.</p>
+<div class="three">
+<div class="card"><span class="num">01 &nbsp; PLANEAR</span><h4>Qual é o próximo vídeo?</h4><p>Escolher vídeos na biblioteca ou num dia do calendário. Ordenar a série e adaptar cada publicação.</p></div>
+<div class="card"><span class="num">02 &nbsp; PUBLICAR</span><h4>Saiu nas redes certas?</h4><p>Confirmar cada destino, identificar falhas e avisar o responsável quando for preciso intervir.</p></div>
+<div class="card"><span class="num">03 &nbsp; APRENDER</span><h4>O que vale a pena repetir?</h4><p>Comparar resultados por objetivo e propor uma alteração concreta para testar no vídeo seguinte.</p></div></div>
+<h3>Decisões para a primeira versão</h3>
+<ul><li><b>Aplicação web instalável</b> para computador, tablet e telemóvel. O servidor executa o calendário mesmo quando o navegador está fechado.</li>
+<li><b>Quatro redes no planeamento</b> desde o início. Ativar a publicação automática por conta após validar as permissões e manter uma opção assistida.</li>
+<li><b>Um objetivo principal por campanha.</b> Na BuildBuddy, começar pelos pedidos de orçamento qualificados. Acompanhar a atenção, as interações e os cliques para perceber o percurso até ao pedido.</li></ul>
+<div class="note"><b>Critério de sucesso do piloto</b><p>Programar uma semana em menos de dez minutos com vídeos já preparados, sem duplicações, e identificar a origem dos pedidos que tenham uma ligação rastreável.</p></div>
+</section>
+<section data-title="Calendário experimental">
+<h2>Uma semana de publicações</h2>
+<p class="lead screen">Experimenta ordenar os vídeos com as setas, escolher a data no calendário e marcar as redes. A simulação usa títulos de exemplo, só dura enquanto a página estiver aberta e não publica nada.</p>
+<p class="lead print">Exemplo para a BuildBuddy, com horas de Lisboa. Cada vídeo tem uma posição na sequência e pode ter vários destinos. Os horários são ilustrativos.</p>
+<div id="demo" class="grid screen">
+<div class="card"><h4>1 &nbsp; Vídeos e ordem</h4><div id="clips"></div><small>Apenas os vídeos assinalados entram na sequência.</small></div>
+<div class="card"><h4>2 &nbsp; Calendário e destinos</h4>
+<div class="fields"><label>Primeiro dia<input type="date" id="day" value="2027-01-11"></label><label>Hora de Lisboa<input type="time" id="time" value="18:30"></label>
+<label>Intervalo<select id="interval"><option value="1">1 dia</option><option value="2" selected>2 dias</option><option value="7">1 semana</option><option value="0">Mesmo dia, 2 h</option></select></label></div>
+<div id="nets"></div>
+<div class="row"><button id="add">Adicionar à agenda</button><button class="plain" id="reset">Repor exemplo</button></div></div>
+</div>
+<div class="print">
+<table><thead><tr><th>Posição</th><th>Vídeo selecionado</th><th>Destino</th></tr></thead><tbody>
+<tr><td>01</td><td>Cozinhas · transformação</td><td>Instagram e Facebook</td></tr>
+<tr><td>02</td><td>Casas de banho · acabamentos</td><td>TikTok, com lembrete</td></tr>
+<tr><td>03</td><td>Isolamento · solução técnica</td><td>LinkedIn</td></tr></tbody></table>
+</div>
+<h3 class="screen">Agenda simulada</h3><div id="status" role="status" class="screen"></div>
+<div class="screen" id="agenda"></div>
+<div class="print">
+<h3>Agenda de 4 a 10 de janeiro de 2027</h3>
+<div class="three">
+<div class="event">Segunda · 04/01<b>18:30 · Cozinhas</b>Instagram e Facebook<small>Dois destinos independentes</small></div>
+<div class="event">Quarta · 06/01<b>19:00 · Casas de banho</b>TikTok<small>Confirmação manual</small></div>
+<div class="event">Sexta · 08/01<b>09:00 · Isolamento</b>LinkedIn<small>Página da empresa</small></div></div>
+<h3>Como montar esta sequência</h3>
+<ol><li>Assinalar os três vídeos e definir a ordem. Escolher 4 de janeiro e um intervalo de dois dias.</li><li>Atribuir os destinos e ajustar as horas de quarta e sexta-feira. Confirmar a conta e a legenda de cada destino.</li><li>Rever as quatro publicações, aprovar e agendar. A tarefa do TikTok fica atribuída ao responsável pela conta.</li></ol>
+<div class="note"><b>Se o Facebook falhar na segunda-feira</b><p>O Instagram mantém a publicação. O calendário assinala a falha no Facebook e permite corrigir apenas esse envio. A quarta e a sexta-feira mantêm-se, salvo se a campanha exigir uma sequência estrita.</p></div>
+<h3>Importação de uma lista de vídeos</h3>
+<p>O modelo CSV deve aceitar uma linha por destino, com os campos abaixo. As duas linhas de segunda-feira partilham a mesma referência de vídeo. Antes de importar, a aplicação deve assinalar as linhas com ficheiros em falta ou contas incompatíveis.</p>
+<div class="card" style="margin-top:10px"><code>ordem,video_id,versao,conta,data_local,hora,objetivo<br>1,cozinhas,v1,instagram_bb,2027-01-04,18:30,pedidos<br>1,cozinhas,v1,facebook_bb,2027-01-04,18:30,pedidos</code></div>
+</div>
+<p class="small screen" style="margin-top:16px">A impressão do plano inclui a agenda de exemplo. A seleção de redes aplica-se ao lote. Para variar os destinos ou a hora, adiciona os vídeos em lotes separados. A maquete aceita datas de teste e bloqueia sobreposições na mesma rede e hora.</p>
+<details class="screen" style="margin-top:1em"><summary>Ver exemplo de importação futura por CSV</summary><p>Usar uma linha por destino. As duas linhas seguintes partilham o mesmo vídeo.</p>
+<div class="card"><code>ordem,video_id,versao,conta,data_local,hora,objetivo<br>1,cozinhas,v1,instagram_bb,2027-01-04,18:30,pedidos<br>1,cozinhas,v1,facebook_bb,2027-01-04,18:30,pedidos</code></div></details>
+</section>
+<section data-title="Especificação funcional">
+<h2>Da biblioteca à publicação</h2>
+<p class="lead">Um vídeo pode ter vários cortes. Cada publicação associa uma versão exata do vídeo a uma conta, a uma data e a um objetivo.</p>
+<table><thead><tr><th>Ecrã</th><th>Operações essenciais</th><th>Regra de validação</th></tr></thead><tbody>
+<tr><td>Biblioteca</td><td>Carregar vários MP4 ou importar uma lista CSV com referências a ficheiros. Pesquisar por marca, tema, campanha, duração e estado.</td><td>Mostrar miniatura, pré-visualização e histórico. Sinalizar duplicados, ficheiros em falta e direitos por confirmar.</td></tr>
+<tr><td>Fila de vídeos</td><td>Arrastar para ordenar ou usar setas. Definir dia inicial, hora, dias da semana, intervalo e limite diário por conta.</td><td>Pré-visualizar as datas calculadas. Manter as datas bloqueadas e pedir confirmação para deslocar as restantes.</td></tr>
+<tr><td>Calendário</td><td>Vistas mês, semana, dia e lista. Tocar num dia para escolher um ou vários vídeos e redes. Filtrar por conta e estado.</td><td>Avisar sobre repetições, colisões, datas passadas e horas ambíguas. Permitir mover só um destino ou a série futura.</td></tr>
+<tr><td>Editor por rede</td><td>Editar o texto, a capa, as legendas, as etiquetas, a ligação, o apelo à ação e a hora. Pré-visualizar cada variante.</td><td>Validar o formato e as opções autorizadas pela conta. Bloquear apenas o destino incompatível e explicar a correção.</td></tr>
+<tr><td>Aprovações</td><td>Atribuir responsáveis, recolher comentários, aprovar uma versão e agendar em lote. Permitir pausa geral por marca.</td><td>Se mudarem o vídeo, o texto ou a conta, voltar a pedir aprovação. Registar o autor e a hora da alteração.</td></tr>
+</tbody></table>
+<h3>Como se adapta ao dispositivo</h3>
+<div class="grid"><div class="card"><h4>No computador e tablet</h4><p>Biblioteca ao lado da grelha semanal em ecrãs largos. Em modo vertical, abrir o editor por cima da agenda. Suportar teclado e seleção múltipla.</p></div>
+<div class="card"><h4>No telemóvel</h4><p>Mostrar primeiro a agenda do dia. Manter acessíveis as ações de adicionar, aprovar e reagendar. Usar texto e ícones para distinguir estados.</p></div></div>
+<div class="note"><b>Dois modos de sequência</b><p>Por defeito, cada publicação é independente. Para séries numeradas, a opção «Aguardar episódio anterior» suspende o próximo episódio apenas na conta onde o anterior ficou pendente.</p></div>
+</section>
+<section data-title="Integrações por rede">
+<h2>O que automatizar em cada rede</h2>
+<p class="lead">Antes de desenvolver os quatro conectores, testar uma conta de cada tipo. Registar separadamente as capacidades de publicar, consultar o estado e obter estatísticas.</p>
+<table><thead><tr><th>Rede e conta</th><th>Publicação proposta</th><th>Medição a validar no piloto</th></tr></thead><tbody>
+<tr><td>Instagram<br><small>Profissional</small></td><td>Usar a API da Meta para criar e processar o Reel, consultar o estado e publicar a versão aprovada.</td><td>Consultar os Insights do conteúdo. Testar alcance, visualizações, partilhas, itens guardados e tempo de visualização disponíveis para o formato.</td></tr>
+<tr><td>Facebook<br><small>Página</small></td><td>Enviar o vídeo com autorização da Página, acompanhar o processamento e confirmar a publicação do Reel.</td><td>Verificar as métricas expostas pela Página e pelo vídeo. Distinguir resultados da Página dos resultados de cada publicação.</td></tr>
+<tr><td>TikTok<br><small>Conta autorizada</small></td><td>Para uso interno, preparar ficheiro e texto e emitir um lembrete. Para um produto aberto a terceiros, avaliar Direct Post, auditoria, consentimento e controlos do criador.</td><td>Com acesso autorizado aos vídeos, consultar visualizações, gostos, comentários e partilhas. Prever importação para métricas adicionais.</td></tr>
+<tr><td>LinkedIn<br><small>Organização ou perfil</small></td><td>Começar pela página de empresa. Carregar o vídeo, obter o identificador e criar a publicação. Validar o papel do utilizador e o acesso ao produto.</td><td>Para organizações, consultar impressões, cliques e interações orgânicas. Tratar os dados de perfis e anúncios separadamente.</td></tr>
+</tbody></table>
+<div class="dark"><div class="eyebrow">Decisão crítica · TikTok</div><h4>Uma ferramenta só para a própria equipa não é elegível para Direct Post.</h4><p>O TikTok exclui explicitamente esse uso. Mesmo num produto elegível, as publicações diretas ficam privadas antes da auditoria. Para o piloto interno, assegurar um fluxo manual completo ou avaliar um parceiro autorizado.</p></div>
+<h3>Publicação assistida</h3>
+<p>À hora prevista, a aplicação envia um aviso com o vídeo, a capa e o texto para copiar. O utilizador publica na aplicação da rede e cola a ligação de confirmação. A origem fica indicada como manual até haver validação pela API.</p>
+<h3>Documentação oficial</h3>
+<p class="small">Meta · <a href="https://www.postman.com/meta/instagram/collection/6yqw8pt/instagram-api">Instagram</a> · <a href="https://www.postman.com/meta/instagram/request/hsmnw86/media-insights">Insights</a> · <a href="https://www.postman.com/meta/facebook/request/juhnm3q/4-publish-reel">Reels do Facebook</a><br>
+TikTok · <a href="https://developers.tiktok.com/docs/en/content-sharing-guidelines">Regras de publicação</a> · <a href="https://developers.tiktok.com/docs/en/tiktok-api-v2-video-query">Dados de vídeos</a><br>
+LinkedIn · <a href="https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api">Publicações</a> · <a href="https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/share-statistics">Estatísticas</a> · <a href="https://learn.microsoft.com/linkedin/marketing/increasing-access">Acesso</a></p>
+</section>
+<section data-title="Painel de indicadores">
+<h2>Como identificar os melhores vídeos</h2>
+<p class="lead">Escolher primeiro o objetivo. O painel deve mostrar o vencedor por objetivo, o resultado absoluto, a taxa, o universo observado e a diferença face ao histórico comparável.</p>
+<table><thead><tr><th>Objetivo</th><th>Indicador e cálculo</th><th>Decisão que apoia</th></tr></thead><tbody>
+<tr><td>Visibilidade</td><td>Alcance único, impressões e visualizações, em colunas separadas. Frequência = impressões ÷ alcance.</td><td>Perceber se o vídeo chegou a mais pessoas ou foi visto repetidamente.</td></tr>
+<tr><td>Atenção</td><td>Tempo médio visto em segundos. Taxa de conclusão = reproduções completas ÷ inícios × 100. Retenção aos 3 s se disponível.</td><td>Rever a abertura, a duração ou o momento em que aparece o resultado.</td></tr>
+<tr><td>Interação</td><td>Taxa por alcance = (gostos ou reações + comentários + partilhas) ÷ alcance × 100. Mostrar itens guardados em separado.</td><td>Identificar temas que geram conversa e conteúdos que vale a pena guardar ou partilhar.</td></tr>
+<tr><td>Tráfego</td><td>CTR de ligação = cliques na ligação ÷ impressões × 100. Mostrar também sessões no site.</td><td>Testar uma nova chamada à ação. Cliques gerais na publicação podem incluir outras ações.</td></tr>
+<tr><td>Conversão</td><td>Taxa de pedido = pedidos únicos ÷ sessões atribuídas × 100. Mostrar quantos pedidos foram qualificados e originaram propostas.</td><td>Verificar se a oferta e a página de destino correspondem à promessa do vídeo.</td></tr>
+<tr><td>Eficiência</td><td>Custo por contacto qualificado = custo total atribuído ÷ contactos qualificados. Mostrar também o volume.</td><td>Comparar formatos com diferentes custos de produção e promoção.</td></tr>
+<tr><td>Retorno</td><td>ROI = (margem atribuída antes de marketing − custo de marketing) ÷ custo de marketing × 100.</td><td>Decidir onde reinvestir, depois de confirmar negócios fechados e respetivos custos.</td></tr>
+</tbody></table>
+<h3>Regras de comparação</h3>
+<ul><li>Comparar publicações da mesma conta, rede, objetivo, formato e idade. Separar distribuição orgânica e paga. Usar a mediana recente como referência.</li>
+<li>Registar resultados às 24 e 72 horas e aos 7 e 28 dias, a contar da publicação efetiva. Mostrar a última sincronização e a janela real de observação.</li>
+<li>Se faltar um campo ou o denominador for zero, mostrar «N/D». Quando só houver visualizações, criar uma taxa de interação por visualização com rótulo próprio.</li></ul>
+<div class="note"><b>Evitar totais enganosos</b><p>Não somar alcances únicos de redes diferentes como se fossem pessoas distintas. Para agregar taxas compatíveis, dividir a soma dos numeradores pela soma dos denominadores.</p></div>
+</section>
+<section data-title="Cliques, pedidos e retorno">
+<h2>Do clique à obra adjudicada</h2>
+<p class="lead">Na BuildBuddy, o sinal comercial mais útil é um pedido qualificado que possa dar origem a uma obra. O percurso deve continuar depois de o visitante sair da rede social.</p>
+<div class="three"><div class="card"><span class="num">01 &nbsp; PUBLICAÇÃO</span><h4>Identificar a origem</h4><p>Gerar uma ligação por rede, campanha, vídeo e versão. Usar um código curto para identificar cada publicação.</p></div>
+<div class="card"><span class="num">02 &nbsp; WEBSITE</span><h4>Medir a intenção</h4><p>Registar a sessão, o clique no WhatsApp ou telefone e a confirmação de envio do formulário como eventos distintos.</p></div>
+<div class="card"><span class="num">03 &nbsp; CRM</span><h4>Confirmar o negócio</h4><p>Associar o pedido à proposta, à adjudicação e à margem. Reunir pedidos repetidos da mesma oportunidade.</p></div></div>
+<h3>Exemplo de identificação de campanha</h3>
+<div class="note"><code>/orcamento?utm_source=facebook&amp;utm_medium=organic_social&amp;utm_campaign=cozinhas_jan&amp;utm_content=v03_abertura_b_p042</code>
+<p style="margin-top:8px">O identificador p042 distingue esta publicação de outras que usam o mesmo vídeo. Não incluir nomes, contactos ou outros dados pessoais na ligação.</p></div>
+<h3>Regras de atribuição propostas para o piloto</h3>
+<ol><li><b>Origem.</b> Atribuir o pedido ao último clique social identificado nos sete dias anteriores, guardando a primeira origem como contexto. Mostrar a regra no painel e revê-la com base no ciclo de venda.</li>
+<li><b>Sem ligação clicável.</b> Usar uma palavra-chave por vídeo, por exemplo «COZINHA03», ou uma página dedicada. Uma ligação genérica na biografia só identifica a origem que se conseguir provar.</li>
+<li><b>Qualificação.</b> Confirmar no CRM o tipo de obra, a área geográfica e a intenção de receber orçamento. Um clique no WhatsApp, por si só, não conta como pedido.</li>
+<li><b>Receita.</b> Ligar o negócio ao pedido original mesmo que feche meses depois. Distribuir os custos comuns de produção uma única vez, segundo uma regra documentada. Manter uma categoria «Origem desconhecida».</li></ol>
+<div class="dark"><div class="eyebrow">Exemplo fictício de retorno</div><h4>300 € de custo · 6 pedidos qualificados · 1 obra adjudicada</h4><p>Com 900 € de margem antes dos custos de marketing, cada pedido qualificado custou 50 € e o ROI atribuído foi de 200%. Sem dados de margem, o painel deve limitar-se aos pedidos e ao respetivo custo.</p></div>
+<p class="small" style="margin-top:14px">Referência · <a href="https://support.google.com/analytics/answer/10917952?hl=pt">Google Analytics — parâmetros de campanha</a>. A atribuição é uma convenção de medição e não demonstra o incremento de vendas causado pela campanha.</p>
+</section>
+<section data-title="Análise e recomendações">
+<h2>O que torna um vídeo eficaz?</h2>
+<p class="lead">O assistente analisa a imagem, o áudio e o texto, sugere etiquetas para revisão e procura padrões no histórico. Cada sugestão deve indicar os dados que a sustentam e uma forma de a testar.</p>
+<div class="eyebrow">Exemplo fictício &nbsp; / &nbsp; Facebook orgânico &nbsp; / &nbsp; primeiros 7 dias</div>
+<div class="grid">
+<div class="card"><h4>Visualizações</h4>
+<div class="bar">Cozinhas<i style="width:100%"></i><b>12 mil</b></div><div class="bar">C. banho<i class="light" style="width:50%"></i><b>6 mil</b></div></div>
+<div class="card"><h4>Pedidos qualificados</h4>
+<div class="bar">Cozinhas<i class="light" style="width:33.33%"></i><b>3</b></div><div class="bar">C. banho<i style="width:100%"></i><b>9</b></div></div></div>
+<table><thead><tr><th>Vídeo</th><th>Impressões</th><th>Cliques na ligação</th><th>CTR</th><th>Pedidos qualificados por mil impressões</th></tr></thead><tbody>
+<tr><td>Cozinhas</td><td>20 000</td><td>160</td><td>0,8%</td><td>0,15</td></tr>
+<tr><td>Casas de banho</td><td>10 000</td><td>150</td><td>1,5%</td><td>0,90</td></tr>
+</tbody></table>
+<p>O vídeo de cozinhas lidera em visualizações e cliques totais. O de casas de banho gerou mais pedidos qualificados, mesmo com metade das impressões. Dois vídeos com temas diferentes não permitem isolar a causa.</p>
+<h3>Características a registar</h3>
+<div class="grid">
+<div class="card"><h4>Montagem e conteúdo</h4><p>Primeiros três segundos, resultado final ou problema inicial, antes/depois, duração, cortes por minuto, presença de pessoas, voz, música, legendas e leitura sem som.</p></div>
+<div class="card"><h4>Oferta e distribuição</h4><p>Serviço, benefício, preço, prova de trabalho, texto da capa, momento e clareza do apelo à ação, público, hora, dia, investimento e página de destino.</p></div></div>
+<h3>Teste proposto pelo assistente</h3>
+<p><b>Hipótese.</b> Mostrar a cozinha terminada no primeiro segundo aumenta a retenção inicial. Comparar a versão A, que abre com a obra, com a B, que abre com o resultado. Manter duração, áudio, texto, oferta e público constantes.</p>
+<p><b>Método.</b> Escolher antes do teste o indicador principal, a diferença mínima relevante, a amostra e a duração. Usar divisão aleatória quando possível. Em orgânico, alternar horários equivalentes e repetir em várias obras. Acompanhar os pedidos como salvaguarda.</p>
+<div class="note"><b>Quando recomendar uma mudança</b><p>Exibir amostra, diferença, intervalo de incerteza e possíveis fatores de confusão. Sem informação suficiente, marcar «inconclusivo». Se não houver retenção aos 3 s, reformular o teste antes de o iniciar.</p></div>
+</section>
+<section data-title="Rotina do gestor">
+<h2>O que o gestor deve fazer por ti</h2>
+<p class="lead">O ecrã inicial apresenta as decisões prioritárias. Cada alerta inclui a conta, o vídeo, a evidência, a ação proposta e o responsável.</p>
+<table><thead><tr><th>Momento</th><th>O que verificar</th><th>Ação recomendada</th></tr></thead><tbody>
+<tr><td>Antes de publicar</td><td>Falhas de autorização, vídeo repetido, formato incompatível, erros de legendagem, direitos de música e imagem, ligação de destino.</td><td>Abrir a variante com problemas, explicar o motivo e permitir corrigir ou passar a publicação para modo assistido.</td></tr>
+<tr><td>Todos os dias</td><td>Envios atrasados, dados desatualizados, mensagens e comentários por tratar, quando acessíveis.</td><td>Dar prioridade a intenções de compra e reclamações. Sugerir respostas em português de Portugal e pedir revisão humana.</td></tr>
+<tr><td>Após 24 e 72 horas</td><td>Desvios face ao histórico de vídeos comparáveis. Distinguir quebra de alcance, abandono inicial e falta de cliques.</td><td>Indicar o ponto provável de perda. Se houver cliques e poucas sessões, verificar primeiro a ligação e a medição do site.</td></tr>
+<tr><td>À segunda-feira</td><td>Melhores vídeos por objetivo, lacunas no calendário, temas repetidos e horários com histórico suficiente.</td><td>Propor uma semana equilibrada, com uma adaptação de um vídeo anterior, uma experiência e espaço para temas novos.</td></tr>
+<tr><td>Mensalmente</td><td>Custo por contacto, propostas, adjudicações, margem e evolução das campanhas ainda abertas.</td><td>Exportar PDF e CSV por marca. Propor onde investir e quais as séries que precisam de revisão.</td></tr>
+</tbody></table>
+<h3>Recomendações que se podem executar</h3>
+<div class="grid"><div class="card"><h4>Muita atenção, poucos cliques</h4><p>Confirmar se existe uma ligação clicável e se o destino corresponde ao serviço. Criar uma variante que antecipe o convite para pedir orçamento.</p></div>
+<div class="card"><h4>Muitos pedidos, pouca qualificação</h4><p>Verificar os motivos de exclusão no CRM. Testar a indicação da zona de intervenção e do tipo de obra logo no vídeo ou no formulário.</p></div></div>
+<div class="note"><b>Manter o controlo editorial</b><p>O gestor pode aceitar, editar ou rejeitar cada sugestão. O sistema guarda o motivo e verifica o efeito da alteração na revisão seguinte. Mudanças de orçamento, respostas públicas e novas versões exigem aprovação.</p></div>
+</section>
+<section data-title="Arquitetura e dados">
+<h2>Como construir a aplicação</h2>
+<p class="lead">Para o piloto, proponho uma aplicação web com uma base de dados comum, processamento em segundo plano e um módulo independente para cada rede.</p>
+<table><thead><tr><th>Componente</th><th>Tecnologia proposta e responsabilidade</th></tr></thead><tbody>
+<tr><td>Interface</td><td>Next.js, React e TypeScript. Aplicação web progressiva com calendário, formulários adaptáveis, pré-visualização e notificações por correio eletrónico ou no dispositivo.</td></tr>
+<tr><td>Dados e ficheiros</td><td>Supabase com PostgreSQL, autenticação e armazenamento privado. Carregamentos retomáveis, miniaturas e versões. FFmpeg e FFprobe em processos separados para validar e converter vídeo.</td></tr>
+<tr><td>Agendador</td><td>Fila persistente em PostgreSQL e serviço Node.js ativo no servidor. Guardar instante UTC, hora local e fuso Europe/Lisbon. Validar mudanças de hora e recalcular séries futuras pela hora local.</td></tr>
+<tr><td>Conectores</td><td>Autorização OAuth por conta, permissões mínimas, credenciais cifradas no servidor, renovação de acessos e registo das capacidades. Consultar estados por notificação da rede ou verificação periódica.</td></tr>
+<tr><td>Análise</td><td>Guardar observações datadas por publicação e definição da métrica. Integrar dados do site e CRM. Calcular indicadores em SQL e usar IA para etiquetar e explicar resultados verificáveis.</td></tr>
+</tbody></table>
+<h3>Modelo de dados mínimo</h3>
+<ul><li><b>Marca</b> → utilizadores, permissões, campanhas e contas sociais. Perfis de administrador, editor, aprovador e analista. Isolar o acesso por marca na base de dados.</li>
+<li><b>Vídeo</b> → versões → publicações por conta. Guardar posição, horário, modo, estado, aprovação, identificador externo, ligação pública e tentativas.</li>
+<li><b>Publicação</b> → métricas datadas, custos, origem de visitas e oportunidades. Ligar variantes ao mesmo teste e distinguir dados importados, automáticos e manuais.</li></ul>
+<h3>Recuperação de falhas</h3>
+<p>Reservar cada envio com uma chave única. Se a resposta da rede se perder, verificar o estado remoto antes de repetir. Repetir falhas temporárias com espera progressiva. Em caso de dúvida, suspender o envio e avisar o editor. Só marcar como publicado após confirmação.</p>
+<div class="note"><b>Operação e privacidade</b><p>Definir prazos de conservação, consentimento aplicável, remoção de dados, histórico de acessos e testes de reposição de cópias de segurança. Evitar enviar dados de clientes para o modelo de IA. Monitorizar erros, latência e custos de vídeo.</p></div>
+</section>
+<section data-title="Execução e testes">
+<h2>Plano de execução em 12 semanas</h2>
+<p class="lead">Estimativa para dois programadores a tempo inteiro, com apoio parcial de design, análise de dados e testes. Pressupõe uma marca-piloto, vídeos prontos e acesso às contas. Os prazos de aprovação das redes são externos.</p>
+<table><thead><tr><th>Período</th><th>Entrega</th><th>Critério de aceitação</th></tr></thead><tbody>
+<tr><td>Semana 1</td><td>Confirmar contas, objetivos, acessos e limites. Pedir aprovações e validar o fluxo em telemóvel.</td><td>Inventário por rede com operações disponíveis, restrições e alternativa manual testada.</td></tr>
+<tr><td>Semanas 2–3</td><td>Criar autenticação, marcas, biblioteca, importação, versões e pré-visualização.</td><td>Carregar seis vídeos da BuildBuddy, recuperar um envio interrompido e identificar um duplicado.</td></tr>
+<tr><td>Semanas 4–5</td><td>Construir calendário, fila, aprovações, variantes por conta e lembretes.</td><td>Agendar três vídeos nas quatro redes, mudar a ordem e reagendar só uma conta sem alterar as restantes.</td></tr>
+<tr><td>Semanas 6–8</td><td>Ligar Meta e LinkedIn conforme os acessos. Ativar o fluxo assistido do TikTok. Implementar fila e recuperação.</td><td>Simular falha parcial, token expirado e resposta perdida. Demonstrar que nenhum envio se repete.</td></tr>
+<tr><td>Semanas 9–10</td><td>Recolher métricas, importar CSV, criar painel por objetivo e integrar ligações de campanha, site e CRM.</td><td>Seguir um pedido de teste até ao CRM, reconciliar contagens e validar os cálculos com dados conhecidos.</td></tr>
+<tr><td>Semanas 11–12</td><td>Introduzir etiquetas assistidas, relatório semanal, testes de variantes e piloto acompanhado.</td><td>Explicar uma recomendação com os dados de suporte e sinalizar uma comparação inconclusiva.</td></tr>
+</tbody></table>
+<h3>Condições para lançar o piloto</h3>
+<ul><li>Validar ecrãs de 360, 768 e 1440 píxeis, navegação por teclado e leitura dos estados sem depender da cor.</li>
+<li>Testar mudança de hora em Lisboa, cancelamento, perda de acesso, separação entre marcas, recuperação da fila e bloqueio de publicações sem aprovação.</li>
+<li>Confirmar os números com os painéis nativos na mesma janela. Documentar diferenças de definição, atrasos e campos indisponíveis.</li></ul>
+<div class="dark"><div class="eyebrow">Primeira decisão de produto</div><h4>Começar com a BuildBuddy como piloto interno.</h4><p>Rever tempos de preparação, falhas e qualidade da atribuição após quatro semanas de utilização. Reservar a previsão de desempenho e a gestão de anúncios para uma fase posterior, com histórico suficiente e acessos confirmados.</p></div>
+</section>
+<script>
+const $=id=>document.getElementById(id);
+const sections=[...document.querySelectorAll('section')];
+sections.forEach((s,i)=>{
+ const num=String(i+1).padStart(2,'0');s.id='p'+num;
+ s.insertAdjacentHTML('afterbegin','<header><span>'+s.dataset.title+'</span><span>'+num+' / '+sections.length+'</span></header>');
+ s.insertAdjacentHTML('beforeend','<footer><span>Gestão de vídeos sociais</span><span>29 dez. 2026 &nbsp; · &nbsp; '+num+'</span></footer>');
+ $('jump').add(new Option(num+'  '+s.dataset.title,s.id));
+});
+$('jump').onchange=()=>document.getElementById($('jump').value).scrollIntoView();
+window.addEventListener('scroll',()=>{let s=sections.filter(s=>s.getBoundingClientRect().top<=120).pop();if(s)$('jump').value=s.id},{passive:true});
+document.querySelectorAll('table').forEach(t=>{let heads=[...t.querySelectorAll('th')];t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.col=heads[i].textContent))});
+const all=['Cozinhas','Casas de banho','Salas','Varandas e marquises','Demolições','Divisórias e isolamento'];
+const networks=['Instagram','Facebook','TikTok','LinkedIn'];
+let clips,events;
+function drawClips(){
+ $('clips').replaceChildren();
+ clips.forEach((c,i)=>{
+ let r=document.createElement('div');r.className='row';
+ r.innerHTML='<label class="pick"><input type="checkbox" '+(c.on?'checked':'')+'>'+c.name+'</label>';
+ r.querySelector('input').onchange=e=>c.on=e.target.checked;
+ [-1,1].forEach(d=>{let b=document.createElement('button');b.className='plain';b.textContent=d<0?'↑':'↓';b.setAttribute('aria-label',(d<0?'Subir ':'Descer ')+c.name);b.disabled=!clips[i+d];b.onclick=()=>{clips.splice(i,1);clips.splice(i+d,0,c);drawClips();$('clips').children[i+d].querySelector('input').focus()};r.append(b)});
+ $('clips').append(r);
+ })
+}
+function drawEvents(msg){
+ events.sort((a,b)=>a.t.localeCompare(b.t));$('agenda').replaceChildren();
+ events.forEach((e,i)=>{
+ const r=document.createElement('div');r.className='event';
+ let dt=e.t.slice(0,10).split('-').reverse().join('/')+' · '+e.t.slice(11);
+ r.innerHTML=dt+'<b>'+e.name+'</b>'+e.n.join(' · ')+(e.n.includes('TikTok')?'<small>TikTok com lembrete</small>':'');
+ let b=document.createElement('button');b.className='plain';b.textContent='Retirar';b.setAttribute('aria-label','Retirar '+e.name+' de '+dt);
+ b.onclick=()=>{events.splice(i,1);drawEvents('Entrada retirada. ')};r.append(b);$('agenda').append(r);
+ });
+ $('status').className='screen';$('status').textContent=msg+'Vídeos na agenda — '+events.length+' · Total de publicações — '+events.reduce((a,e)=>a+e.n.length,0);
+}
+function reset(){
+ clips=all.map((name,i)=>({name,on:i<2}));
+ $('nets').innerHTML=networks.map((n,i)=>'<label class="pick"><input type="checkbox" value="'+n+'" '+(i<2?'checked':'')+'>'+n+'</label>').join('');
+ $('day').value='2027-01-11';$('time').value='18:30';$('interval').value='2';
+ events=[{name:all[0],t:'2027-01-04T18:30',n:networks.slice(0,2)},{name:all[1],t:'2027-01-06T19:00',n:['TikTok']},{name:all[5],t:'2027-01-08T09:00',n:['LinkedIn']}];
+ drawClips();drawEvents('Exemplo inicial. ');
+}
+$('reset').onclick=reset;
+function warn(s){$('status').textContent=s;$('status').className='screen err'}
+$('add').onclick=()=>{
+ const n=[...$('nets').querySelectorAll('input:checked')].map(e=>e.value);
+ const chosen=clips.filter(c=>c.on);
+ if(!chosen.length||!n.length||!$('day').value||!$('time').value)return warn('Indica a data, a hora, pelo menos um vídeo e uma rede.');
+ const start=Date.parse($('day').value+'T'+$('time').value+'Z'),step=Number($('interval').value)*24||2;
+ if(!Number.isFinite(start)||$('day').value.length!==10)return warn('Verifica a data indicada.');
+ let next=chosen.map((c,i)=>({name:c.name,n,t:new Date(start+i*step*3600000).toISOString().slice(0,16)}));
+ if(next.some(e=>e.t[0]==='+'))return warn('Escolhe uma data anterior.');
+ if(!Number($('interval').value)&&next.some(e=>e.t.slice(0,10)!==$('day').value))return warn('A sequência ultrapassa a meia-noite. Escolhe uma hora mais cedo ou um intervalo em dias.');
+ const clash=next.find(e=>events.some(a=>a.t===e.t&&n.some(x=>a.n.includes(x))));
+ if(clash)return warn('Já existe uma publicação numa das redes às '+clash.t.slice(11)+' de '+clash.t.slice(0,10).split('-').reverse().join('/')+'. Escolhe outra hora. O lote ficou por adicionar.');
+ events.push(...next);drawEvents('Sequência adicionada. ');
+};
+reset();
+</script></body></html>

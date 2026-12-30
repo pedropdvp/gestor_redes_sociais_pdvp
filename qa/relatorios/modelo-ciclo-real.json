@@ -1,0 +1,57 @@
+{
+  "formato": "grs.ciclo-real.v1",
+  "incremento": "I1",
+  "execucao": "MODELO",
+  "concluidoEm": null,
+  "resultado": "pendente",
+  "criterios": {
+    "R01": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R02": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R03": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R04": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R05": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R06": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R07": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R08": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R09": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R10": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R11": {
+      "estado": "pendente",
+      "prova": ""
+    },
+    "R12": {
+      "estado": "pendente",
+      "prova": ""
+    }
+  }
+}

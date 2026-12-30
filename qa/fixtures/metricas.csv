@@ -1,0 +1,5 @@
+publication_id,video_id,account,window_hours,distribution,impressions,views,link_clicks,qualified_requests
+pub01,bb01,facebook_bb,168,organic,20000,12000,160,3
+pub02,bb02,facebook_bb,168,organic,10000,6000,150,9
+pub03,bb03,facebook_bb,168,organic,0,0,0,0
+pub04,bb04,tiktok_bb,168,organic,,800,,

@@ -1,0 +1,58 @@
+Atua como engenheiro de desenvolvimento e qualidade no VS Code, em Windows 11 e PowerShell. Prepara o ambiente local do projeto «Gestor de Redes Sociais» antes da auditoria inicial do Dashboard. Comunica em português de Portugal.
+
+Executa o diagnóstico agora. Identifica o que falta, corrige automaticamente os problemas locais reversíveis autorizados abaixo e volta a verificar cada correção. Não te limites a sugerir comandos. Termina com uma decisão sobre a prontidão para a auditoria e uma lista separada para o I1. Não inicies a auditoria completa nem o desenvolvimento.
+
+1. Confirma o contexto e protege o trabalho existente
+
+- Trabalha na pasta aberta no VS Code. Confirma com Get-Location, Get-ChildItem -Force e $PSVersionTable.PSVersion que estás no terminal pretendido. Confirma Windows 11 e a arquitetura pelo sistema, por exemplo com Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber, OSArchitecture. Se estiveres em WSL, num contentor, num servidor remoto ou fora do Windows, não declares o PC verificado. Indica como reabrir a pasta localmente e executa apenas as verificações de ficheiros aplicáveis.
+- Localiza a raiz que contém AGENTS.md, CLAUDE.md, README.md, INICIAR.txt, Dashboard_Gestor_Redes_Sociais.html e as pastas prompts, qa e docs. Se o ZIP criou uma subpasta única com estes ficheiros, usa Set-Location -LiteralPath nessa pasta. Se existirem vários candidatos, identifica-os e pede a escolha antes de gravar. Não extraías outro ZIP por cima de trabalho existente.
+- Lê as instruções do projeto, qa/README.md, qa/VALIDACAO_DASHBOARD.md, qa/validar-dashboard.cjs, qa/prototipo/playwright.config.cjs e qa/verificar-pacote.mjs. Inspeciona o que os comandos vão executar. Confirma os ficheiros de teste e, quando aplicável, o manifesto. Se houver Git e repositório, regista o estado inicial com git status --short. A ausência de repositório num ZIP é normal.
+- Não alteres o Dashboard, prompts, testes, manifesto, código da aplicação, ficheiros de configuração existentes, dados de utilizador, relatórios ou credenciais. Não inicializes Git nem faças commits, push, publicação ou ligação a serviços de produção. Não leias ficheiros .env, tokens, perfis pessoais ou o conteúdo da área de transferência.
+
+2. Identifica o que está instalado e o que realmente funciona
+
+Usa Get-Command com -All e -ErrorAction SilentlyContinue para localizar executáveis. Distingue ferramenta ausente, ferramenta fora do PATH, versão incompatível, serviço parado, permissão insuficiente, comando bloqueado e falha do projeto. Evita executar binários de origem desconhecida. Testa cada componente separadamente e conserva o código de saída logo após cada comando nativo. Não deduzas sucesso só por existir um ficheiro.
+
+Para a auditoria inicial:
+- Confirma acesso de leitura à raiz e de escrita numa pasta nova em artifacts/ambiente-windows/. Usa uma pasta com data e hora única. Se não conseguires criar o relatório, apresenta-o na conversa sem substituir ficheiros.
+- Verifica node --version e npm.cmd --version. Compara com os requisitos locais do projeto e das dependências instaladas. Verifica a resolução do pacote playwright e a sua versão segundo a ordem usada pelo lançador, incluindo artifacts/ferramentas-painel e a raiz. Não confundas uma instalação global com uma que o projeto consegue usar.
+- Verifica o Edge nos caminhos procurados pelo lançador e o Chromium do Playwright. Basta um navegador compatível que abra efetivamente o HTML local. Não instales outro se o primeiro funcionar.
+- A sessão atual demonstra a disponibilidade do Codex nesse contexto. Se code estiver acessível, podes filtrar code --list-extensions --show-versions para as extensões da OpenAI e Anthropic. A ausência de code no PATH não prova que o VS Code esteja ausente. Não inspeciones sessões de autenticação. Playwright MCP é opcional.
+
+Para o I1, em separado:
+- Verifica git --version, docker --version e docker version. Confirma que o contexto Docker é local antes de consultar o servidor. Usa docker info --format '{{.OSType}}' apenas no motor local. Se o contexto for remoto, não contactes o servidor nem mudes de contexto. Distingue o cliente instalado do motor Linux operacional.
+- Verifica a Supabase CLI local já instalada, por exemplo com .\node_modules\.bin\supabase.cmd --version se existir, ou supabase --version quando localizado. Não descarregues automaticamente um pacote só para consultar a versão. Não inicies nem ligues uma base de dados.
+- Verifica ffmpeg -version e ffprobe -version. Se possível, confirma que o FFprobe consegue ler a duração de um dos seis MP4 sintéticos em qa/fixtures/videos, sem alterar o vídeo.
+- Confirma a disponibilidade do Claude Code apenas pelo que puderes observar. Deixa a confirmação de sessão ao utilizador. A falta de Docker, Git, Supabase CLI, FFmpeg, FFprobe, Claude Code ou MCP não deve impedir por si só a auditoria do Dashboard.
+
+3. Corrige os problemas dentro do âmbito autorizado
+
+- Corrige a pasta de trabalho e usa caminhos completos, aspas, npm.cmd ou npx.cmd para resolver conflitos de execução. Se encontrares uma instalação válida fora do PATH, usa-a por caminho absoluto ou ajusta apenas o PATH do processo atual. Indica quando a correção vale apenas para esta sessão. Não alteres o PATH persistente.
+- Podes instalar dependências oficiais de teste em diretórios isolados do projeto e descarregar o Chromium oficial do Playwright quando necessário. Respeita a política do VS Code e as autorizações do terminal. Não substituas dependências funcionais. Não uses npm install na raiz para criar a aplicação.
+- Se o Playwright faltar, confirma a lógica do lançador. Nesta distribuição podes instalar e limitar a execução à listagem com node qa/validar-dashboard.cjs --instalar --listar. Não uses --instalar sozinho nesta fase porque iniciaria a auditoria completa. Se precisares de instalar diretamente o pacote, replica a instalação isolada do lançador em artifacts/ferramentas-painel com npm.cmd, sem scripts de instalação do projeto, sem alterar o package.json ou o lockfile da aplicação. Reutiliza a versão compatível encontrada.
+- Se não houver Edge funcional nem Chromium disponível, usa a CLI da mesma instalação local de Playwright para instalar apenas chromium. Faz o ensaio novamente. Se só Chromium funcionar e o lançador preferir um Edge avariado, entrega como instrução para a auditoria posterior o comando node qa/validar-dashboard.cjs --instalar --chromium. Não o executes agora.
+- Se faltar Node.js ou outra ferramenta de sistema, identifica primeiro opções instaladas. Para alterações persistentes, instalações no Windows, elevação de privilégios, reinícios ou alterações globais, descreve a ação exata, origem oficial, impacto e forma de reversão. Pede autorização específica antes de executar. Após autorização, instala apenas o aprovado e volta a verificar. Continua as tarefas independentes enquanto aguardas.
+- Não desatives antivírus, firewall, TLS, políticas de execução, proteções do navegador ou restrições empresariais. Não aceites licenças em nome do utilizador. Não apagues caches ou instalações existentes. Perante bloqueios de rede ou de permissões, documenta a causa e o passo mínimo necessário.
+
+4. Verifica a preparação sem executar a auditoria completa
+
+- Executa node --test qa/verificar-pacote.mjs e confirma as 15 verificações originais. Se alguma falhar, identifica o ficheiro e o motivo. Não alteres critérios, testes ou hashes para obter aprovação.
+- Preserva artifacts/documentos e artifacts/relatorio-painel. Mesmo uma listagem pode gerar um relatório. Se já existirem evidências, usa uma cópia temporária independente dos ficheiros necessários para a listagem e garante a resolução da mesma instalação de Playwright sem copiar perfis, dados privados ou segredos. Confirma que o lançador usará caminhos dentro dessa cópia.
+- Executa node qa/validar-dashboard.cjs --listar. Confirma a presença dos 33 testes originais, 17 de lógica e estilos, 13 do Dashboard em navegador e 3 do calendário. Identifica testes adicionais à parte. Listar não equivale a passar os testes.
+- Faz apenas um ensaio mínimo com Playwright num contexto descartável, sem perfil pessoal, sem permissões de área de transferência e sem pedidos de rede externos. Usa o mesmo pacote local e o navegador escolhido. Abre o HTML local com pathToFileURL, confirma o título e a presença de #windows, #environment, #preflight e de seis incrementos em #phases. Regista erros de arranque ou JavaScript. Fecha o navegador mesmo se ocorrer erro. Não interajas com as checklists reais nem com o progresso pessoal.
+- Repete as verificações afetadas por cada correção. Se algum requisito continuar por validar, mantém a pendência. Não repitas indefinidamente comandos sem modificar a causa. Não executes Validar_Dashboard.cmd, a bateria completa dos 33 testes, a prompt de auditoria ou o arranque do I1 nesta fase.
+
+5. Entrega o diagnóstico
+
+Guarda o relatório em artifacts/ambiente-windows/<data-hora>/RELATORIO_AMBIENTE.md e indica o caminho na resposta. Resume os resultados numa tabela com componente, finalidade, versão, estado inicial, correção, prova após a correção e pendência. Regista comandos e códigos de saída sem dados pessoais nem segredos. Compara as alterações finais com o estado inicial e identifica os ficheiros criados. Distingue o que executaste do que recomendas.
+
+Emite duas decisões independentes:
+- Dashboard — PRONTO PARA AUDITORIA se a raiz Windows e as permissões estiverem corretas, Node e npm funcionarem, as 15 verificações passarem, os 33 testes originais forem identificados e o HTML abrir no navegador de teste. Caso contrário, indica PREPARAÇÃO PENDENTE e os bloqueios exatos.
+- I1 — identifica os pré-requisitos confirmados e os pendentes. Não confundir a preparação das ferramentas com a aprovação do Dashboard ou da aplicação.
+
+ENTREGA JSON PARA O DASHBOARD
+
+Antes de terminares, mesmo com bloqueios, lê relatorios-codex/LEIA-ME.md e cria uma cópia datada de qa/relatorios/modelo-windows.json em artifacts. Preenche os 12 pontos do tipo windows com os identificadores do guia. Regista decisão, execução única, data UTC real com milissegundos, estados, provas e contagens. Sem prova, usa pendente, bloqueado ou manual. Não inventes aprovações. Não guardes segredos. Mantém os relatórios anteriores.
+Valida com node qa/relatorios/publicar.cjs "CAMINHO_DO_JSON" --validar e depois executa node qa/relatorios/publicar.cjs "CAMINHO_DO_JSON", substituindo o caminho pelo ficheiro real. Confirma o resultado em relatorios-codex/windows.json. Esta atualização local é autorizada para o relatório atual. Se o Node estiver indisponível, guarda a cópia completa para importação manual e explica a limitação. Indica o caminho final e eventuais pendências na resposta. O Dashboard aplica o resultado. Não edites o progresso diretamente.
+
+Indica quais dos 12 pontos da checklist de Windows 11 têm prova e quais exigem confirmação humana. Deixa as confirmações humanas como manual. Não alteres as checklists diretamente. Se o ambiente estiver pronto, indica o botão «Copiar prompt de auditoria» como próxima ação. Termina aqui. Começa agora pela verificação do ambiente.

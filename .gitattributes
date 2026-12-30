@@ -1,0 +1,17 @@
+* text=auto
+*.md text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.csv text eol=lf
+*.mp4 binary
+*.xlsx binary
+*.pdf binary
+*.cmd text eol=crlf
+prompts/codex/AUDITORIA_DASHBOARD.txt text eol=lf
+prompts/codex/VERIFICAR_WINDOWS_11.txt text eol=lf
+prompts/codex/VALIDAR_CICLO_REAL_WINDOWS_11.txt text eol=lf
+prompts/validacao-real/*.txt text eol=lf
+prompts/codex/VALIDAR_AUTOMACAO_12_WINDOWS_11.txt text eol=lf
+prompts/supervisao-12/*.txt text eol=lf

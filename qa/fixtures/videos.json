@@ -1,0 +1,50 @@
+[
+  {
+    "video_id": "bb01",
+    "version": "v1",
+    "title": "Cozinhas",
+    "file": "videos/bb01-v1.mp4",
+    "duration_s": 4,
+    "sha256": "82a7d1c6f554ee9178d37404962db17e8a9ce8b86f2d1fe5ef4b190ffd9729c4"
+  },
+  {
+    "video_id": "bb02",
+    "version": "v1",
+    "title": "Casas de banho",
+    "file": "videos/bb02-v1.mp4",
+    "duration_s": 5,
+    "sha256": "861e0296b7f5b8b642c984acedae1f1fa1015d76e39f7b220b0f4a990c2c4d5a"
+  },
+  {
+    "video_id": "bb03",
+    "version": "v1",
+    "title": "Salas",
+    "file": "videos/bb03-v1.mp4",
+    "duration_s": 6,
+    "sha256": "6c38a1a02efc93f067a29a31c7d2227dae3f62601f2c84c7df076da89c119825"
+  },
+  {
+    "video_id": "bb04",
+    "version": "v1",
+    "title": "Varandas",
+    "file": "videos/bb04-v1.mp4",
+    "duration_s": 7,
+    "sha256": "553f73c9d50aa9cbcba3f172ca1de6d5627c66fadb909fb6579b95b74da8d9cf"
+  },
+  {
+    "video_id": "bb05",
+    "version": "v1",
+    "title": "Demolições",
+    "file": "videos/bb05-v1.mp4",
+    "duration_s": 8,
+    "sha256": "c6a2f528f0e6bf9bea065c2a850a59607c1717ea6a98ea9bdf6d963210f2c710"
+  },
+  {
+    "video_id": "bb06",
+    "version": "v1",
+    "title": "Divisórias",
+    "file": "videos/bb06-v1.mp4",
+    "duration_s": 9,
+    "sha256": "4ecfb72688da3854e132d1635d9cd088746c70eec6af2e2425857e4b4c6f5e8c"
+  }
+]
